@@ -4,6 +4,13 @@ Supabase Postgres. Tutte le migrazioni stanno in `supabase/migrations/`.
 Regola base: **ogni azienda vede solo i propri dati**. Tutte le tabelle con dati
 aziendali hanno `company_id` e Row Level Security (RLS) attiva.
 
+**Impostazioni del progetto Supabase (Data access):**
+- Data API: attiva
+- "Grant API access to new tables automatically": **disattiva**
+- "Enable RLS on new tables automatically": attiva
+
+Di conseguenza ogni migrazione deve dare i permessi in modo esplicito: `grant select, insert, update, delete` sulle tabelle solo al ruolo `authenticated` (mai ad `anon`) e `grant execute` sulle funzioni solo ad `authenticated`. Senza questi grant l'app riceve "permission denied".
+
 ## Fase 1 (attuale)
 
 ### `companies`
