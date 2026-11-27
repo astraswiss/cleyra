@@ -72,12 +72,12 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] La lingua scelta si applica subito e viene salvata in `profiles`
 
 **Home (layout stile chat, pronto per l'AI futura)**
-- [ ] In alto: pulsante menu (apre il drawer) a sinistra, avatar/impostazioni a destra
-- [ ] Saluto con nome e momento della giornata ("Buonasera, Mergim" / "Guten Abend, Mergim")
-- [ ] Card a scorrimento verticale, come messaggi in chat: "Oggi" e "Domani" con i lavori. Ogni card mostra ora, nome cliente e indirizzo. Toccandola si apre il lavoro. Se non ci sono lavori compare un messaggio vuoto amichevole.
-- [ ] Pulsante "Apri calendario"
-- [ ] In basso: la barra arrotondata "Chiedi a Cleyra…" con l'icona del microfono, **disattivata** e con il suggerimento "in arrivo". Va scritta come componente separato (`AskBar`).
-- [ ] Azione ben visibile "+ Nuovo lavoro"
+- [x] In alto: pulsante menu (apre il drawer) a sinistra, avatar/impostazioni a destra
+- [x] Saluto con nome e momento della giornata ("Buonasera, Mergim" / "Guten Abend, Mergim")
+- [x] Card a scorrimento verticale, come messaggi in chat: "Oggi" e "Domani" con i lavori. Ogni card mostra ora, nome cliente e indirizzo. Toccandola si apre il lavoro. Se non ci sono lavori compare un messaggio vuoto amichevole.
+- [x] Pulsante "Apri calendario"
+- [x] In basso: la barra arrotondata "Chiedi a Cleyra…" con l'icona del microfono, **disattivata** e con il suggerimento "in arrivo". Va scritta come componente separato (`AskBar`).
+- [x] Azione ben visibile "+ Nuovo lavoro"
 
 **Funzioni del titolare**
 - [ ] **Calendario:** vista giorno e vista settimana. Mostra i lavori con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro.

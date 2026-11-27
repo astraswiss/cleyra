@@ -72,6 +72,13 @@ export function useAuth() {
   return value;
 }
 
+/** For screens in the app area, where the user always has a company. */
+export function useCompanyId() {
+  const { membership } = useSignedIn();
+  if (!membership) throw new Error('useCompanyId used without a company');
+  return membership.company_id;
+}
+
 /** For screens that are only reachable when signed in. */
 export function useSignedIn() {
   const auth = useAuth();

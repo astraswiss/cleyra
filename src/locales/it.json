@@ -52,10 +52,30 @@
     "goHome": "Iniziamo"
   },
   "home": {
-    "greeting": "Ciao, {{name}}",
-    "greetingNoName": "Ciao",
+    "greeting": {
+      "morning": "Buongiorno",
+      "afternoon": "Buon pomeriggio",
+      "evening": "Buonasera"
+    },
+    "greetingWithName": "{{greeting}}, {{name}}",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "noJobsToday": "Oggi non ci sono lavori.",
+    "noJobsTomorrow": "Per domani non c'è ancora niente in programma.",
+    "openCalendar": "Apri calendario",
+    "newJob": "+ Nuovo lavoro",
     "firstClientTitle": "Aggiungi il tuo primo cliente",
-    "firstClientText": "Con i tuoi clienti potrai poi pianificare i lavori."
+    "firstClientText": "Con i tuoi clienti potrai poi pianificare i lavori.",
+    "goToClients": "Vai ai clienti"
+  },
+  "ask": {
+    "placeholder": "Chiedi a Cleyra…",
+    "comingSoon": "in arrivo"
+  },
+  "jobs": {
+    "noTime": "Orario da definire",
+    "newTitle": "Nuovo lavoro",
+    "detailTitle": "Lavoro"
   },
   "languages": {
     "de": "Deutsch",

@@ -43,17 +43,27 @@
     passati, test di registrazione/onboarding ancora verde
   - **Non ancora provato:** menu e gesti su Expo Go
 
+- **Passo 5 – home in stile chat:**
+  - Menu e avatar in alto, saluto con ora svizzera, card "Oggi" e "Domani", invito al primo cliente,
+    "Apri calendario", in basso "+ Nuovo lavoro" e `AskBar` disattivata
+  - Date e orari in `src/lib/dates.ts` (Europe/Zurich, senza `Intl`): `npm run test:dates`
+  - I lavori si ricaricano ogni volta che la home torna visibile (`src/lib/useFocusQuery.ts`)
+  - `jobs/new` e `jobs/[id]` sono schermate provvisorie (passo 7)
+  - Il logout è stato spostato nelle Impostazioni (provvisorie)
+  - Verificato nel browser con lavori veri nel database (26 controlli), anche con browser in un altro
+    fuso orario e senza rete; test di navigazione e onboarding ancora verdi
+  - Provata dal titolare del progetto sul telefono (27.11.2026): feedback positivo
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 5: home in stile chat con `AskBar` disattivata. Non è un punto critico (Sonnet).
+Fase 1, passo 6: clienti (lista, ricerca, creazione, modifica, eliminazione). Non è un punto critico (Sonnet).
 
 ## Da ricordare nei prossimi passi
-- Passo 5: la home mostra "Oggi" e "Domani" con i lavori, che si possono creare solo dal passo 7:
-  per ora si vedranno gli stati vuoti. Aggiungere avatar/impostazioni in alto a destra.
 - Passo 6-7: le schermate di dettaglio vanno nello Stack di `app/(app)/`, accanto a `(drawer)`.
-- Passo 9: spostare il logout dalla home alle impostazioni.
+  Per caricare dati usare `useFocusQuery`, per i salvataggi `useAsyncAction`.
+- Passo 9: nelle impostazioni c'è già il logout.
 - Passo 6: un cliente con lavori non si può cancellare (errore di foreign key): mostrare un messaggio chiaro.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.

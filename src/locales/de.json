@@ -52,10 +52,30 @@
     "goHome": "Los geht's"
   },
   "home": {
-    "greeting": "Hallo, {{name}}",
-    "greetingNoName": "Hallo",
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "greetingWithName": "{{greeting}}, {{name}}",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "noJobsToday": "Heute stehen keine Einsätze an.",
+    "noJobsTomorrow": "Für morgen ist noch nichts geplant.",
+    "openCalendar": "Kalender öffnen",
+    "newJob": "+ Neuer Einsatz",
     "firstClientTitle": "Fügen Sie Ihren ersten Kunden hinzu",
-    "firstClientText": "Mit Ihren Kunden können Sie danach Einsätze planen."
+    "firstClientText": "Mit Ihren Kunden können Sie danach Einsätze planen.",
+    "goToClients": "Zu den Kunden"
+  },
+  "ask": {
+    "placeholder": "Cleyra fragen …",
+    "comingSoon": "bald"
+  },
+  "jobs": {
+    "noTime": "Ohne Uhrzeit",
+    "newTitle": "Neuer Einsatz",
+    "detailTitle": "Einsatz"
   },
   "languages": {
     "de": "Deutsch",
