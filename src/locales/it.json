@@ -9,7 +9,10 @@
     "retry": "Riprova",
     "loading": "Caricamento …",
     "comingSoonTitle": "In arrivo",
-    "comingSoonText": "Stiamo ancora lavorando a questa sezione."
+    "comingSoonText": "Stiamo ancora lavorando a questa sezione.",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina"
   },
   "nav": {
     "home": "Home",
@@ -77,6 +80,25 @@
     "newTitle": "Nuovo lavoro",
     "detailTitle": "Lavoro"
   },
+  "clients": {
+    "new": "+ Nuovo cliente",
+    "newTitle": "Nuovo cliente",
+    "editTitle": "Modifica cliente",
+    "search": "Cerca clienti",
+    "searchPlaceholder": "Nome, indirizzo o telefono",
+    "emptyTitle": "Ancora nessun cliente",
+    "emptyText": "Aggiungi il tuo primo cliente per pianificare i lavori.",
+    "noResults": "Nessun risultato per «{{query}}».",
+    "name": "Nome",
+    "address": "Indirizzo",
+    "phone": "Telefono",
+    "email": "Email",
+    "notes": "Note",
+    "delete": "Elimina cliente",
+    "deleteTitle": "Eliminare «{{name}}»?",
+    "deleteText": "Questa azione non si può annullare.",
+    "notFound": "Cliente non trovato."
+  },
   "languages": {
     "de": "Deutsch",
     "it": "Italiano"
@@ -96,6 +118,8 @@
   "validation": {
     "required": "Compila questo campo.",
     "emailInvalid": "Inserisci un indirizzo email valido.",
-    "passwordTooShort": "La password deve avere almeno 8 caratteri."
+    "passwordTooShort": "La password deve avere almeno 8 caratteri.",
+    "nameRequired": "Inserisci un nome.",
+    "clientHasJobs": "Questo cliente ha ancora dei lavori e non si può eliminare. Elimina prima i lavori."
   }
 }

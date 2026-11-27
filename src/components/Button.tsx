@@ -5,14 +5,15 @@ import { colors, radius, spacing, typography } from '@/theme';
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'text';
+  variant?: 'primary' | 'secondary' | 'text' | 'danger';
   busy?: boolean;
   disabled?: boolean;
 };
 
 export function Button({ label, onPress, variant = 'primary', busy = false, disabled = false }: ButtonProps) {
   const inactive = disabled || busy;
-  const textColor = variant === 'primary' ? colors.onAccent : colors.text;
+  const textColor =
+    variant === 'primary' ? colors.onAccent : variant === 'danger' ? colors.danger : colors.text;
 
   return (
     <Pressable
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
   primary: { backgroundColor: colors.accent },
   secondary: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
   text: { minHeight: 40, paddingHorizontal: spacing.sm },
+  danger: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
   inactive: { opacity: 0.4 },
   pressedPrimary: { opacity: 0.85 },
   pressedLight: { backgroundColor: colors.surface },

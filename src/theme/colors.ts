@@ -9,4 +9,5 @@ export const colors = {
   accent: '#191919',
   onAccent: '#FFFFFF',
   danger: '#D44C47',
+  backdrop: 'rgba(15, 15, 15, 0.4)', // behind dialogs
 } as const;

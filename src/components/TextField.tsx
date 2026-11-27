@@ -7,16 +7,20 @@ import { colors, radius, spacing, typography } from '@/theme';
 type TextFieldProps = Omit<TextInputProps, 'style'> & {
   label: string;
   hint?: string;
+  /** For search boxes: the label is still read by screen readers. */
+  hideLabel?: boolean;
 };
 
-export function TextField({ label, hint, onFocus, onBlur, ...inputProps }: TextFieldProps) {
+export function TextField({ label, hint, hideLabel, onFocus, onBlur, ...inputProps }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
 
   return (
     <View style={styles.field}>
-      <AppText variant="caption" style={styles.label}>
-        {label}
-      </AppText>
+      {hideLabel ? null : (
+        <AppText variant="caption" style={styles.label}>
+          {label}
+        </AppText>
+      )}
       <TextInput
         accessibilityLabel={label}
         placeholderTextColor={colors.textMuted}
@@ -29,7 +33,7 @@ export function TextField({ label, hint, onFocus, onBlur, ...inputProps }: TextF
           setFocused(false);
           onBlur?.(event);
         }}
-        style={[styles.input, focused && styles.focused]}
+        style={[styles.input, inputProps.multiline && styles.multiline, focused && styles.focused]}
       />
       {hint ? (
         <AppText variant="caption" muted>
@@ -57,5 +61,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     outlineWidth: 0, // web: the accent border already shows focus
   },
+  multiline: { height: 120, paddingVertical: spacing.sm, textAlignVertical: 'top' },
   focused: { borderColor: colors.accent },
 });

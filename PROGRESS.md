@@ -54,17 +54,27 @@
     fuso orario e senza rete; test di navigazione e onboarding ancora verdi
   - Provata dal titolare del progetto sul telefono (27.11.2026): feedback positivo
 
+- **Passo 6 – clienti:**
+  - Lista con ricerca (ignora maiuscole e accenti; trova nome, indirizzo, telefono anche senza spazi,
+    email), `app/(app)/(drawer)/clients.tsx`
+  - Nuovo / modifica in `app/(app)/clients/`, logica in `src/features/clients/`
+  - Eliminazione con conferma (`ConfirmDialog`); un cliente con lavori non si può eliminare e
+    compare un messaggio chiaro
+  - La lista carica tutti i clienti anche oltre le 1000 righe per richiesta di Supabase
+  - Verificato nel browser sul database vero (38 controlli); test dei passi precedenti ancora verdi
+  - **Non ancora provato:** passo 6 sul telefono
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 6: clienti (lista, ricerca, creazione, modifica, eliminazione). Non è un punto critico (Sonnet).
+Fase 1, passo 7: lavori (creazione, modifica, dettaglio con indirizzo che si apre nelle mappe).
+Non è un punto critico (Sonnet).
 
 ## Da ricordare nei prossimi passi
-- Passo 6-7: le schermate di dettaglio vanno nello Stack di `app/(app)/`, accanto a `(drawer)`.
-  Per caricare dati usare `useFocusQuery`, per i salvataggi `useAsyncAction`.
+- Passo 7: sostituire le schermate provvisorie `app/(app)/jobs/`. Riutilizzare `ConfirmDialog`,
+  `ListRow`, `useFocusQuery`, `useAsyncAction`, `goBackOr` e `fetchClients` per il picker del cliente.
 - Passo 9: nelle impostazioni c'è già il logout.
-- Passo 6: un cliente con lavori non si può cancellare (errore di foreign key): mostrare un messaggio chiaro.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.
 - Passo 10: scrivere il `README.md`; sostituire le icone provvisorie di Expo in `assets/`.
@@ -76,3 +86,5 @@ Fase 1, passo 6: clienti (lista, ricerca, creazione, modifica, eliminazione). No
   Tocca il database → punto critico.
 - "Password dimenticata?" nel login (reset via email)
 - Ricordare l'ultima lingua scelta anche dopo il logout (ora il login torna alla lingua del dispositivo)
+- Dalla scheda cliente: chiamare il numero, scrivere un'email, aprire l'indirizzo nelle mappe
+- Avvisare se si esce da un modulo con modifiche non salvate

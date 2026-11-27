@@ -9,7 +9,10 @@
     "retry": "Erneut versuchen",
     "loading": "Wird geladen …",
     "comingSoonTitle": "Kommt bald",
-    "comingSoonText": "Dieser Bereich ist noch in Arbeit."
+    "comingSoonText": "Dieser Bereich ist noch in Arbeit.",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen"
   },
   "nav": {
     "home": "Start",
@@ -77,6 +80,25 @@
     "newTitle": "Neuer Einsatz",
     "detailTitle": "Einsatz"
   },
+  "clients": {
+    "new": "+ Neuer Kunde",
+    "newTitle": "Neuer Kunde",
+    "editTitle": "Kunde bearbeiten",
+    "search": "Kunden suchen",
+    "searchPlaceholder": "Name, Adresse oder Telefon",
+    "emptyTitle": "Noch keine Kunden",
+    "emptyText": "Fügen Sie Ihren ersten Kunden hinzu, um Einsätze zu planen.",
+    "noResults": "Keine Treffer für «{{query}}».",
+    "name": "Name",
+    "address": "Adresse",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "notes": "Notizen",
+    "delete": "Kunde löschen",
+    "deleteTitle": "«{{name}}» löschen?",
+    "deleteText": "Das lässt sich nicht rückgängig machen.",
+    "notFound": "Dieser Kunde wurde nicht gefunden."
+  },
   "languages": {
     "de": "Deutsch",
     "it": "Italiano"
@@ -96,6 +118,8 @@
   "validation": {
     "required": "Bitte füllen Sie dieses Feld aus.",
     "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen."
+    "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen.",
+    "nameRequired": "Bitte geben Sie einen Namen ein.",
+    "clientHasJobs": "Dieser Kunde hat noch Einsätze und kann nicht gelöscht werden. Löschen Sie zuerst die Einsätze."
   }
 }

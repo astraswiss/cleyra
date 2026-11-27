@@ -10,11 +10,13 @@ type ScreenProps = {
   header?: ReactNode;
   /** Stays at the bottom while the content scrolls. */
   footer?: ReactNode;
+  /** false when the content scrolls by itself (a long list). */
+  scrollable?: boolean;
 };
 
 // Base layout of every screen: safe area, scrolling, keyboard space,
 // padding and a centered column on desktop.
-export function Screen({ children, header, footer }: ScreenProps) {
+export function Screen({ children, header, footer, scrollable = true }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
       <KeyboardAvoidingView
@@ -22,13 +24,17 @@ export function Screen({ children, header, footer }: ScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         {header ? <View style={[styles.column, styles.header]}>{header}</View> : null}
-        <ScrollView
-          style={styles.flex}
-          contentContainerStyle={[styles.column, styles.content]}
-          keyboardShouldPersistTaps="handled"
-        >
-          {children}
-        </ScrollView>
+        {scrollable ? (
+          <ScrollView
+            style={styles.flex}
+            contentContainerStyle={[styles.column, styles.content]}
+            keyboardShouldPersistTaps="handled"
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View style={[styles.column, styles.flex]}>{children}</View>
+        )}
         {footer ? <View style={[styles.column, styles.footer]}>{footer}</View> : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -47,7 +53,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingHorizontal: spacing.lg,
   },
-  header: { paddingTop: spacing.sm },
+  header: { paddingTop: spacing.sm, gap: spacing.sm },
   content: {
     flexGrow: 1,
     paddingVertical: spacing.lg,
