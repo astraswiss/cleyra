@@ -73,16 +73,27 @@
   - Da fare al passo 9: nelle impostazioni completare NPA e località dell'azienda
     (ora c'è solo la via, spostata dal vecchio campo unico)
 
+- **Passo 7 – lavori:**
+  - `jobs/new`, `jobs/[id]` (dettaglio) e `jobs/[id]/edit`; logica in `src/features/jobs/`
+  - Obbligatori: cliente, titolo, data (parte da oggi). Facoltativi: ora, durata, note
+  - Cliente scelto da una lista con ricerca, con "+ Nuovo cliente" senza perdere il modulo
+  - Data con calendario proprio (`MonthGrid`, uguale su telefono e web); ora scritta a mano ("830" →
+    08:30); durata in ore ("1,5", "1:30" o pulsanti rapidi), `src/lib/time.ts`
+  - Indirizzo nel dettaglio: apre Apple Maps su iPhone, Google Maps altrove
+  - Eliminazione con conferma (aggiunta su richiesta); `DeleteAction` usato anche per i clienti
+  - Verificato nel browser sul database vero (45 controlli) e test precedenti ancora verdi
+  - Provato dal titolare sul telefono (28.11.2026): funziona tutto
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 7: lavori (creazione, modifica, dettaglio con indirizzo che si apre nelle mappe).
-Non è un punto critico (Sonnet).
+Fase 1, passo 8: calendario (vista giorno e settimana). Non è un punto critico (Sonnet).
 
 ## Da ricordare nei prossimi passi
-- Passo 7: sostituire le schermate provvisorie `app/(app)/jobs/`. Riutilizzare `ConfirmDialog`,
-  `ListRow`, `useFocusQuery`, `useAsyncAction`, `goBackOr` e `fetchClients` per il picker del cliente.
+- Passo 8: riusare `fetchJobsBetween`, `JobCard`, `useFocusQuery` e le funzioni di `src/lib/dates.ts`
+  (`weekdayKey`, `addDays`, `monthKeys`). Dal calendario "+ Nuovo lavoro" dovrebbe partire dal giorno
+  scelto (`jobs/new` ora parte sempre da oggi).
 - Passo 9: nelle impostazioni c'è già il logout.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.

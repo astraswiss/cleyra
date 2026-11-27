@@ -82,7 +82,7 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 **Funzioni del titolare**
 - [ ] **Calendario:** vista giorno e vista settimana. Mostra i lavori con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro.
 - [x] **Clienti:** lista con ricerca, creazione, modifica ed eliminazione (con conferma)
-- [ ] **Lavori:** creazione e modifica con cliente (picker), titolo, data, ora di inizio, durata e note. Il dettaglio mostra l'indirizzo, che si apre nelle mappe.
+- [x] **Lavori:** creazione e modifica con cliente (picker), titolo, data, ora di inizio, durata e note. Il dettaglio mostra l'indirizzo, che si apre nelle mappe. Eliminazione con conferma (aggiunta il 28.11.2026, serve anche per poter eliminare un cliente).
 - [ ] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
 
 **Navigazione**

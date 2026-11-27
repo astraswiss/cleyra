@@ -12,7 +12,9 @@
     "comingSoonText": "Stiamo ancora lavorando a questa sezione.",
     "save": "Salva",
     "cancel": "Annulla",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "close": "Chiudi"
   },
   "nav": {
     "home": "Home",
@@ -77,7 +79,65 @@
   "jobs": {
     "noTime": "Orario da definire",
     "newTitle": "Nuovo lavoro",
-    "detailTitle": "Lavoro"
+    "detailTitle": "Lavoro",
+    "editTitle": "Modifica lavoro",
+    "client": "Cliente",
+    "chooseClient": "Scegli il cliente",
+    "noClients": "Non hai ancora clienti.",
+    "title": "Titolo",
+    "titlePlaceholder": "es. Pulizia finale",
+    "date": "Data",
+    "startTime": "Ora di inizio (facoltativa)",
+    "timePlaceholder": "08:30",
+    "time": "Orario",
+    "duration": "Durata in ore (facoltativa)",
+    "durationPlaceholder": "2 o 1,5",
+    "durationLabel": "Durata",
+    "hours": "{{value}} h",
+    "minutes": "{{value}} min",
+    "notes": "Note",
+    "delete": "Elimina lavoro",
+    "deleteTitle": "Eliminare questo lavoro?",
+    "deleteText": "{{title}} · {{client}} · {{date}}. Questa azione non si può annullare.",
+    "notFound": "Lavoro non trovato.",
+    "openMaps": "Apri nelle mappe",
+    "noAddress": "Nessun indirizzo"
+  },
+  "calendar": {
+    "previousMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "weekdaysShort": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Gio",
+      "fri": "Ven",
+      "sat": "Sab",
+      "sun": "Dom"
+    },
+    "weekdays": {
+      "mon": "Lunedì",
+      "tue": "Martedì",
+      "wed": "Mercoledì",
+      "thu": "Giovedì",
+      "fri": "Venerdì",
+      "sat": "Sabato",
+      "sun": "Domenica"
+    },
+    "months": {
+      "jan": "Gennaio",
+      "feb": "Febbraio",
+      "mar": "Marzo",
+      "apr": "Aprile",
+      "may": "Maggio",
+      "jun": "Giugno",
+      "jul": "Luglio",
+      "aug": "Agosto",
+      "sep": "Settembre",
+      "oct": "Ottobre",
+      "nov": "Novembre",
+      "dec": "Dicembre"
+    }
   },
   "clients": {
     "new": "+ Nuovo cliente",
@@ -125,6 +185,11 @@
     "emailInvalid": "Inserisci un indirizzo email valido.",
     "passwordTooShort": "La password deve avere almeno 8 caratteri.",
     "clientHasJobs": "Questo cliente ha ancora dei lavori e non si può eliminare. Elimina prima i lavori.",
-    "clientNameRequired": "Inserisci un nome o un'azienda."
+    "clientNameRequired": "Inserisci un nome o un'azienda.",
+    "clientRequired": "Scegli un cliente.",
+    "titleRequired": "Inserisci un titolo.",
+    "timeInvalid": "Inserisci un orario come 08:30.",
+    "durationInvalid": "Inserisci la durata in ore, per esempio 2 o 1,5 (massimo 24).",
+    "mapsFailed": "Non è stato possibile aprire le mappe."
   }
 }

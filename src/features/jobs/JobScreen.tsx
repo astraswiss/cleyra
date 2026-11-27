@@ -1,0 +1,43 @@
+import { useCallback, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { AppText } from '@/components/AppText';
+import { BackButton } from '@/components/BackButton';
+import { Button } from '@/components/Button';
+import { FormError } from '@/components/FormError';
+import { LoadingView } from '@/components/LoadingView';
+import { Screen } from '@/components/Screen';
+import { fetchJob, type Job } from '@/features/jobs/api';
+import { useFocusQuery } from '@/lib/useFocusQuery';
+
+type JobScreenProps = {
+  id: string;
+  title: (job: Job | null) => string;
+  children: (job: Job) => ReactNode;
+};
+
+// Shared frame of the job detail and edit screens: loads the job and handles
+// loading, errors and "not found".
+export function JobScreen({ id, title, children }: JobScreenProps) {
+  const { t } = useTranslation();
+  // Wrapped in an object to tell "not found" (job: null) apart from "not loaded yet".
+  const load = useCallback(async () => ({ job: await fetchJob(id) }), [id]);
+  const { data, error, loading, reload } = useFocusQuery(load);
+  const job = data?.job ?? null;
+
+  return (
+    <Screen>
+      <BackButton />
+      <AppText variant="title">{title(job)}</AppText>
+      {!data && loading ? <LoadingView /> : null}
+      {error ? (
+        <>
+          <FormError messageKey={error} />
+          <Button label={t('common.retry')} variant="secondary" onPress={reload} busy={loading} />
+        </>
+      ) : null}
+      {data && !job ? <AppText muted>{t('jobs.notFound')}</AppText> : null}
+      {job ? children(job) : null}
+    </Screen>
+  );
+}

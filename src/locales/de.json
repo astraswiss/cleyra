@@ -12,7 +12,9 @@
     "comingSoonText": "Dieser Bereich ist noch in Arbeit.",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "close": "Schliessen"
   },
   "nav": {
     "home": "Start",
@@ -77,7 +79,65 @@
   "jobs": {
     "noTime": "Ohne Uhrzeit",
     "newTitle": "Neuer Einsatz",
-    "detailTitle": "Einsatz"
+    "detailTitle": "Einsatz",
+    "editTitle": "Einsatz bearbeiten",
+    "client": "Kunde",
+    "chooseClient": "Kunde wählen",
+    "noClients": "Sie haben noch keine Kunden.",
+    "title": "Titel",
+    "titlePlaceholder": "z. B. Endreinigung",
+    "date": "Datum",
+    "startTime": "Beginn (optional)",
+    "timePlaceholder": "08:30",
+    "time": "Uhrzeit",
+    "duration": "Dauer in Stunden (optional)",
+    "durationPlaceholder": "2 oder 1.5",
+    "durationLabel": "Dauer",
+    "hours": "{{value}} h",
+    "minutes": "{{value}} min",
+    "notes": "Notizen",
+    "delete": "Einsatz löschen",
+    "deleteTitle": "Diesen Einsatz löschen?",
+    "deleteText": "{{title}} · {{client}} · {{date}}. Das lässt sich nicht rückgängig machen.",
+    "notFound": "Dieser Einsatz wurde nicht gefunden.",
+    "openMaps": "In Karten öffnen",
+    "noAddress": "Keine Adresse"
+  },
+  "calendar": {
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "weekdaysShort": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "weekdays": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "months": {
+      "jan": "Januar",
+      "feb": "Februar",
+      "mar": "März",
+      "apr": "April",
+      "may": "Mai",
+      "jun": "Juni",
+      "jul": "Juli",
+      "aug": "August",
+      "sep": "September",
+      "oct": "Oktober",
+      "nov": "November",
+      "dec": "Dezember"
+    }
   },
   "clients": {
     "new": "+ Neuer Kunde",
@@ -125,6 +185,11 @@
     "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen.",
     "clientHasJobs": "Dieser Kunde hat noch Einsätze und kann nicht gelöscht werden. Löschen Sie zuerst die Einsätze.",
-    "clientNameRequired": "Bitte geben Sie einen Namen oder eine Firma ein."
+    "clientNameRequired": "Bitte geben Sie einen Namen oder eine Firma ein.",
+    "clientRequired": "Bitte wählen Sie einen Kunden.",
+    "titleRequired": "Bitte geben Sie einen Titel ein.",
+    "timeInvalid": "Bitte geben Sie eine Uhrzeit wie 08:30 ein.",
+    "durationInvalid": "Bitte geben Sie die Dauer in Stunden ein, z. B. 2 oder 1.5 (höchstens 24).",
+    "mapsFailed": "Die Karten konnten nicht geöffnet werden."
   }
 }

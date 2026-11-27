@@ -9,11 +9,27 @@ export type JobSummary = {
   client: Address & { display_name: string };
 };
 
+export type JobValues = {
+  client_id: string;
+  title: string;
+  date: string;
+  start_time: string | null;
+  duration_minutes: number | null;
+  notes: string | null;
+};
+
+export type Job = JobValues & {
+  id: string;
+  client: JobSummary['client'] & { contact_name: string | null; company_name: string | null };
+};
+
+const clientAddress = 'display_name, street, postal_code, city';
+
 // Jobs of the company between two dates (inclusive), in chronological order.
 export async function fetchJobsBetween(companyId: string, from: string, to: string) {
   const { data, error } = await supabase
     .from('jobs')
-    .select('id, title, date, start_time, client:clients(display_name, street, postal_code, city)')
+    .select(`id, title, date, start_time, client:clients(${clientAddress})`)
     .eq('company_id', companyId)
     .gte('date', from)
     .lte('date', to)
@@ -23,4 +39,39 @@ export async function fetchJobsBetween(companyId: string, from: string, to: stri
   if (error) throw error;
   // Each job has exactly one client, so "client" is an object (the untyped client assumes a list).
   return data as unknown as JobSummary[];
+}
+
+// null when the job does not exist (or belongs to another company).
+export async function fetchJob(id: string) {
+  const { data, error } = await supabase
+    .from('jobs')
+    .select(
+      `id, client_id, title, date, start_time, duration_minutes, notes,
+       client:clients(${clientAddress}, contact_name, company_name)`,
+    )
+    .eq('id', id)
+    .maybeSingle();
+  if (error && error.code !== '22P02') throw error; // 22P02: the id in the link is not a valid id
+  return data as unknown as Job | null;
+}
+
+export async function addJob(companyId: string, values: JobValues) {
+  const { data, error } = await supabase
+    .from('jobs')
+    .insert({ ...values, company_id: companyId })
+    .select('id')
+    .single();
+  if (error) throw error;
+  return data.id as string;
+}
+
+export async function updateJob(id: string, values: JobValues) {
+  // .single() makes the update fail if the job no longer exists.
+  const { error } = await supabase.from('jobs').update(values).eq('id', id).select('id').single();
+  if (error) throw error;
+}
+
+export async function deleteJob(id: string) {
+  const { error } = await supabase.from('jobs').delete().eq('id', id);
+  if (error) throw error;
 }

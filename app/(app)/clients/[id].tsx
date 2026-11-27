@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { BackButton } from '@/components/BackButton';
 import { Button } from '@/components/Button';
+import { DeleteAction } from '@/components/DeleteAction';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { Screen } from '@/components/Screen';
-import { fetchClient, updateClient, type ClientValues } from '@/features/clients/api';
+import { deleteClient, fetchClient, updateClient, type ClientValues } from '@/features/clients/api';
 import { ClientForm } from '@/features/clients/ClientForm';
-import { DeleteClient } from '@/features/clients/DeleteClient';
 import { toDraft } from '@/features/clients/draft';
 import { goBackOr } from '@/lib/navigation';
 import { useFocusQuery } from '@/lib/useFocusQuery';
@@ -31,6 +31,7 @@ export default function ClientScreen() {
     },
     [id],
   );
+  const remove = useCallback(() => deleteClient(id), [id]);
   const client = data?.client;
 
   return (
@@ -48,7 +49,13 @@ export default function ClientScreen() {
       {client ? (
         // The key keeps what the user typed when the data reloads in the background.
         <ClientForm key={client.id} initial={toDraft(client)} onSave={save}>
-          <DeleteClient client={client} onDeleted={backToList} />
+          <DeleteAction
+            label={t('clients.delete')}
+            confirmTitle={t('clients.deleteTitle', { name: client.display_name })}
+            confirmText={t('clients.deleteText')}
+            onDelete={remove}
+            onDeleted={backToList}
+          />
         </ClientForm>
       ) : null}
     </Screen>

@@ -45,6 +45,42 @@ export function formatTime(time: string) {
   return time.slice(0, 5);
 }
 
+/** "2026-11-27" -> "27.11.2026" */
+export function formatDate(date: string) {
+  const [year, month, day] = date.split('-');
+  return `${day}.${month}.${year}`;
+}
+
+export const weekdayKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+export const monthKeys = [
+  'jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec',
+] as const;
+
+/** Day of the week of a date, Monday first. */
+export function weekdayKey(date: string) {
+  return weekdayKeys[(new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7];
+}
+
+export function startOfMonth(date: string) {
+  return `${date.slice(0, 7)}-01`;
+}
+
+/** First day of the month `count` months before or after the given one. */
+export function addMonths(date: string, count: number) {
+  const result = new Date(`${startOfMonth(date)}T00:00:00Z`);
+  result.setUTCMonth(result.getUTCMonth() + count);
+  return result.toISOString().slice(0, 10);
+}
+
+/** The weeks of a month for a calendar grid (Monday first, null = empty cell). */
+export function monthWeeks(date: string) {
+  const first = startOfMonth(date);
+  const days: (string | null)[] = Array(weekdayKeys.indexOf(weekdayKey(first))).fill(null);
+  for (let day = first; day < addMonths(first, 1); day = addDays(day, 1)) days.push(day);
+  while (days.length % 7 !== 0) days.push(null);
+  return Array.from({ length: days.length / 7 }, (_, week) => days.slice(week * 7, week * 7 + 7));
+}
+
 export type DayPeriod = 'morning' | 'afternoon' | 'evening';
 
 export function dayPeriod(hourOfDay: number): DayPeriod {
