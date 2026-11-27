@@ -10,16 +10,28 @@
   - Schermata di partenza provvisoria (`app/index.tsx`)
   - Verificato: `npm run typecheck`, `npm run check:i18n`, Expo Doctor 20/20, build web/Android/iOS, resa web in de e it
   - **Non ancora provato:** Expo Go su un telefono vero e collegamento a un progetto Supabase vero
+- **Passo 2 – database (Opus):**
+  - Migrazione `supabase/migrations/20261127120000_phase1_schema.sql`: 5 tabelle, RLS, grant espliciti,
+    `create_company`, helper RLS nello schema `private`, trigger che crea il profilo alla registrazione
+  - `npm run test:rls`: 52 controlli su Postgres locale (PGlite), tutti passati. Verificato anche che
+    il test fallisce se si apre di proposito un buco nella RLS
+  - Migrazione applicata al progetto Supabase (SQL Editor, 27.11.2026)
+  - `npm run test:rls:api` sul progetto vero: 21 controlli tramite le API pubbliche, tutti passati;
+    i dati di prova vengono cancellati alla fine
+  - `.env.local` e `.env.test.local` configurati (ignorati da git)
 
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 2: migrazione del database, RLS e `create_company` + test con due aziende.
+Fase 1, passo 3: auth (registrazione, login, logout) + onboarding del titolare.
 È un **punto critico** e va fatto con Opus.
 
 ## Da ricordare nei prossimi passi
-- Prima del passo 3 serve `.env.local` (copia di `.env.example`) con URL e chiave publishable di Supabase.
+- Passo 3: onboarding con `supabase.rpc('create_company', { company_name, company_address })`;
+  tradurre gli errori `already_member` e `not_authenticated`. Nome e lingua si salvano con
+  `update` su `profiles` (non `upsert`: il profilo esiste già grazie al trigger).
+- Passo 6: un cliente con lavori non si può cancellare (errore di foreign key): mostrare un messaggio chiaro.
 - Passo 3: decidere se Supabase chiede la conferma email. Il client ora non legge la sessione dai link
   (`detectSessionInUrl: false`).
 - Passo 4: il drawer si importa da `expo-router/drawer`; servono `react-native-gesture-handler`,
@@ -27,4 +39,4 @@ Fase 1, passo 2: migrazione del database, RLS e `create_company` + test con due 
 - Passo 10: scrivere il `README.md`; sostituire le icone provvisorie di Expo in `assets/`.
 
 ## Idee per dopo
-- (vuoto)
+- Cambiare i colori, voglio piu uno stile neutro tipo Notion. Accento Nero

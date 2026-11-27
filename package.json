@@ -9,7 +9,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "check:i18n": "node scripts/check-locales.mjs"
+    "check:i18n": "node scripts/check-locales.mjs",
+    "test:rls": "node scripts/test-rls.mjs",
+    "test:rls:api": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.test.local scripts/test-rls-api.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.17",
@@ -31,6 +33,7 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
   }

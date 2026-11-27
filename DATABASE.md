@@ -60,7 +60,7 @@ Il profilo è personale, cioè non appartiene a un'azienda, quindi qui non c'è 
 | --- | --- | --- |
 | id | uuid PK | |
 | company_id | uuid not null | FK → companies, on delete cascade |
-| client_id | uuid not null | FK → clients (on delete restrict: chiedere prima di cancellare un cliente che ha lavori) |
+| client_id | uuid not null | FK composta `(client_id, company_id)` → `clients (id, company_id)` |
 | title | text not null | |
 | date | date not null | data locale (Europe/Zurich) |
 | start_time | time | ora locale |
@@ -69,7 +69,13 @@ Il profilo è personale, cioè non appartiene a un'azienda, quindi qui non c'è 
 | created_at | timestamptz | default `now()` |
 
 - Indice su `(company_id, date)` per la home e il calendario.
-- Il `client_id` deve appartenere alla stessa `company_id`. Va controllato con un vincolo o un trigger.
+- Il cliente deve essere della stessa azienda del lavoro: lo garantisce la FK composta
+  (per questo `clients` ha anche `unique (id, company_id)`).
+- La FK è `on delete no action`: un cliente che ha ancora lavori **non si può cancellare**
+  (l'app deve chiedere di cancellare prima i lavori), ma cancellare un'intera azienda
+  elimina a cascata clienti e lavori. Con `restrict` questa cascata fallirebbe.
+- Limiti di lunghezza sui testi (nome 200, indirizzo 500, note 5000 caratteri) e
+  `duration_minutes` tra 1 e 1440.
 
 ### Relazioni
 ```
@@ -94,18 +100,33 @@ semplificare la RLS). PK `(job_id, user_id)`.
 
 Sono funzioni `security definer` con `search_path` fisso. Sono **l'unico modo** per creare membership.
 
-- **`create_company(name, address)`** (Fase 1)
-  - Fallisce se l'utente non è autenticato o ha già una membership.
+Migrazione: `supabase/migrations/20261127120000_phase1_schema.sql`.
+
+- **`create_company(company_name, company_address)`** (Fase 1)
+  - Dall'app: `supabase.rpc('create_company', { company_name, company_address })`.
+  - Fallisce se l'utente non è autenticato (`not_authenticated`) o ha già una membership
+    (`already_member`). Un lock per utente impedisce che due chiamate in parallelo creino due aziende.
   - Crea la riga in `companies` e la membership `owner` per `auth.uid()`.
   - Restituisce l'id dell'azienda.
 - **`accept_invite(code)`** (Fase 1.5)
   - Controlla che il codice esista, non sia scaduto e non sia già stato usato.
   - Crea la membership `employee` e segna l'invito come usato (`used_by`, `used_at`), tutto nella stessa transazione.
-- **Funzioni di supporto per la RLS**, anche queste `security definer` per evitare la ricorsione sulle policy di `memberships`:
-  - `is_member(company_id)`: l'utente fa parte di quell'azienda.
-  - `is_owner(company_id)`: l'utente è owner di quell'azienda.
+- **Funzioni di supporto per la RLS**, anche queste `security definer` per evitare la ricorsione sulle policy di `memberships`.
+  Stanno nello schema `private`, che la Data API non espone:
+  - `private.is_member(company_id)`: l'utente fa parte di quell'azienda.
+  - `private.is_owner(company_id)`: l'utente è owner di quell'azienda.
 
-Il profilo viene creato da un trigger su `auth.users` quando l'utente si registra, oppure con un upsert durante l'onboarding.
+Il profilo viene creato dal trigger `on_auth_user_created` su `auth.users` quando l'utente
+si registra (prende `full_name` e `language` dai metadati della registrazione, se ci sono).
+L'app non crea profili: li legge e li aggiorna (`update`, non `upsert`).
+
+## Permessi (grant)
+
+- `anon` (non loggato): **nessun** accesso a tabelle o funzioni.
+- `authenticated`: `select` dove serve; `insert`/`delete` solo su `clients` e `jobs`;
+  `update` **solo su colonne precise** (mai `id`, `company_id`, `created_at`);
+  su `memberships` solo `select`; `execute` solo su `create_company` e sugli helper RLS.
+- `service_role` (chiave segreta, solo server e script): tutto, e ignora la RLS.
 
 ## Regole RLS
 
@@ -126,3 +147,10 @@ che esponga solo quei due campi. La decisione va presa all'inizio della Fase 1.5
 **Test obbligatorio:** due aziende, A e B. Si verifica che l'utente di A non possa
 leggere né modificare nulla di B (select, insert, update e delete su ogni tabella), e
 che un utente senza membership non possa inserirsi da solo in `memberships`.
+
+- `npm run test:rls`: esegue le migrazioni vere su un Postgres locale (PGlite) con una copia
+  minima di `auth` di Supabase, e prova oltre 50 attacchi. Non serve nessun progetto.
+- `npm run test:rls:api`: stessi controlli principali contro il progetto Supabase vero,
+  tramite le API pubbliche. Crea 3 utenti temporanei e alla fine cancella tutto.
+  Serve `SUPABASE_SECRET_KEY` in `.env.test.local`.
+- Ogni nuova migrazione che tocca tabelle o policy deve far passare entrambi.

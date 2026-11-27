@@ -60,9 +60,9 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 ## Scope bloccato dell'MVP — Fase 1 (attuale): solo titolare
 
 **Database** (dettagli in `DATABASE.md`)
-- [ ] Migrazione con `companies`, `profiles`, `memberships` (ruolo `owner`/`employee` già presente), `clients`, `jobs`
-- [ ] RLS su tutte le tabelle: ogni azienda vede solo i propri dati, solo l'owner scrive
-- [ ] Funzione sicura `create_company(name, address)`: crea l'azienda e rende l'utente `owner` in un solo passaggio
+- [x] Migrazione con `companies`, `profiles`, `memberships` (ruolo `owner`/`employee` già presente), `clients`, `jobs`
+- [x] RLS su tutte le tabelle: ogni azienda vede solo i propri dati, solo l'owner scrive
+- [x] Funzione sicura `create_company(company_name, company_address)`: crea l'azienda e rende l'utente `owner` in un solo passaggio
 
 **Auth e onboarding**
 - [ ] Registrazione e login con email + password (Supabase Auth), logout
