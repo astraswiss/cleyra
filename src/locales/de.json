@@ -45,14 +45,13 @@
     "nameLabel": "Vor- und Nachname",
     "companyTitle": "Wie heisst Ihre Firma?",
     "companyName": "Firmenname",
-    "companyAddress": "Adresse (optional)",
-    "companyAddressPlaceholder": "Strasse, PLZ Ort",
     "languageTitle": "In welcher Sprache möchten Sie Cleyra nutzen?",
     "languageText": "Sie können die Sprache später in den Einstellungen ändern.",
     "finish": "Firma erstellen",
     "doneTitle": "Alles bereit!",
     "doneText": "{{company}} ist eingerichtet. Sie sind als Inhaber angemeldet.",
-    "goHome": "Los geht's"
+    "goHome": "Los geht's",
+    "companyAddressHint": "Adresse (optional)"
   },
   "home": {
     "greeting": {
@@ -85,19 +84,25 @@
     "newTitle": "Neuer Kunde",
     "editTitle": "Kunde bearbeiten",
     "search": "Kunden suchen",
-    "searchPlaceholder": "Name, Adresse oder Telefon",
+    "searchPlaceholder": "Name, Firma, Adresse oder Telefon",
     "emptyTitle": "Noch keine Kunden",
     "emptyText": "Fügen Sie Ihren ersten Kunden hinzu, um Einsätze zu planen.",
     "noResults": "Keine Treffer für «{{query}}».",
-    "name": "Name",
-    "address": "Adresse",
     "phone": "Telefon",
     "email": "E-Mail",
     "notes": "Notizen",
     "delete": "Kunde löschen",
     "deleteTitle": "«{{name}}» löschen?",
     "deleteText": "Das lässt sich nicht rückgängig machen.",
-    "notFound": "Dieser Kunde wurde nicht gefunden."
+    "notFound": "Dieser Kunde wurde nicht gefunden.",
+    "contactName": "Name",
+    "companyName": "Firma",
+    "nameHint": "Name oder Firma: mindestens eines der beiden. Alles andere ist optional."
+  },
+  "address": {
+    "street": "Strasse und Nr.",
+    "postalCode": "PLZ",
+    "city": "Ort"
   },
   "languages": {
     "de": "Deutsch",
@@ -119,7 +124,7 @@
     "required": "Bitte füllen Sie dieses Feld aus.",
     "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen.",
-    "nameRequired": "Bitte geben Sie einen Namen ein.",
-    "clientHasJobs": "Dieser Kunde hat noch Einsätze und kann nicht gelöscht werden. Löschen Sie zuerst die Einsätze."
+    "clientHasJobs": "Dieser Kunde hat noch Einsätze und kann nicht gelöscht werden. Löschen Sie zuerst die Einsätze.",
+    "clientNameRequired": "Bitte geben Sie einen Namen oder eine Firma ein."
   }
 }

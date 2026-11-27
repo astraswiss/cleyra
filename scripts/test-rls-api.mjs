@@ -55,8 +55,8 @@ try {
   check('A cannot create a second company',
     Boolean((await a.client.rpc('create_company', { company_name: 'Again' })).error));
 
-  const clientA = (await a.client.from('clients').insert({ company_id: companyA, name: 'Kunde A' }).select().single()).data;
-  const clientB = (await b.client.from('clients').insert({ company_id: companyB, name: 'Kunde B' }).select().single()).data;
+  const clientA = (await a.client.from('clients').insert({ company_id: companyA, contact_name: 'Kunde A' }).select().single()).data;
+  const clientB = (await b.client.from('clients').insert({ company_id: companyB, contact_name: 'Kunde B' }).select().single()).data;
   const job = { title: 'Reinigung', date: '2026-12-01' };
   const jobB = (await b.client.from('jobs').insert({ ...job, company_id: companyB, client_id: clientB?.id }).select().single()).data;
   check('owners create clients and jobs', Boolean(clientA && clientB && jobB));
@@ -68,17 +68,17 @@ try {
     check(`A reads no rows of B in ${table}`, !error && foreign.length === 0, error ?? foreign);
   }
 
-  await a.client.from('clients').update({ name: 'hacked' }).eq('id', clientB?.id);
+  await a.client.from('clients').update({ contact_name: 'hacked' }).eq('id', clientB?.id);
   await a.client.from('jobs').delete().eq('id', jobB?.id);
   await a.client.from('companies').update({ name: 'hacked' }).eq('id', companyB);
-  const stillB = await admin.from('clients').select('name').eq('id', clientB?.id).single();
+  const stillB = await admin.from('clients').select('contact_name').eq('id', clientB?.id).single();
   const jobStill = await admin.from('jobs').select('id').eq('id', jobB?.id);
   const companyStill = await admin.from('companies').select('name').eq('id', companyB).single();
   check('A cannot change or delete B data',
-    stillB.data?.name === 'Kunde B' && jobStill.data?.length === 1 && companyStill.data?.name !== 'hacked');
+    stillB.data?.contact_name === 'Kunde B' && jobStill.data?.length === 1 && companyStill.data?.name !== 'hacked');
 
   check('A cannot insert a client into company B',
-    Boolean((await a.client.from('clients').insert({ company_id: companyB, name: 'Fake' })).error));
+    Boolean((await a.client.from('clients').insert({ company_id: companyB, contact_name: 'Fake' })).error));
   check('A cannot link a job to client B',
     Boolean((await a.client.from('jobs').insert({ ...job, company_id: companyA, client_id: clientB?.id })).error));
 

@@ -28,7 +28,7 @@ export function DeleteClient({ client, onDeleted }: { client: Client; onDeleted:
       <Button label={t('clients.delete')} variant="danger" onPress={() => setAsking(true)} />
       <ConfirmDialog
         visible={asking}
-        title={t('clients.deleteTitle', { name: client.name })}
+        title={t('clients.deleteTitle', { name: client.display_name })}
         text={t('clients.deleteText')}
         confirmLabel={t('common.delete')}
         busy={remove.busy}

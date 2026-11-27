@@ -6,7 +6,10 @@ import { useSignedIn } from '@/features/auth/AuthProvider';
 export type Draft = {
   fullName: string;
   companyName: string;
-  companyAddress: string;
+  /** Company address, same field names as in the database. */
+  street: string;
+  postal_code: string;
+  city: string;
 };
 
 type DraftContextValue = {
@@ -21,7 +24,9 @@ export function OnboardingDraftProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<Draft>({
     fullName: profile?.full_name ?? '',
     companyName: '',
-    companyAddress: '',
+    street: '',
+    postal_code: '',
+    city: '',
   });
 
   const value = useMemo<DraftContextValue>(

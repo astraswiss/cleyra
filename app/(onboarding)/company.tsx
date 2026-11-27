@@ -2,6 +2,8 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AddressFields } from '@/components/AddressFields';
+import { AppText } from '@/components/AppText';
 import { TextField } from '@/components/TextField';
 import { useOnboardingDraft } from '@/features/onboarding/OnboardingDraft';
 import { OnboardingStep } from '@/features/onboarding/OnboardingStep';
@@ -32,17 +34,10 @@ export default function CompanyStep() {
         maxLength={200}
         returnKeyType="next"
       />
-      <TextField
-        label={t('onboarding.companyAddress')}
-        placeholder={t('onboarding.companyAddressPlaceholder')}
-        value={draft.companyAddress}
-        onChangeText={(companyAddress) => update({ companyAddress })}
-        autoComplete="street-address"
-        textContentType="fullStreetAddress"
-        maxLength={500}
-        returnKeyType="next"
-        onSubmitEditing={next}
-      />
+      <AppText variant="caption" muted>
+        {t('onboarding.companyAddressHint')}
+      </AppText>
+      <AddressFields value={draft} onChange={update} />
     </OnboardingStep>
   );
 }

@@ -61,8 +61,17 @@
   - Eliminazione con conferma (`ConfirmDialog`); un cliente con lavori non si può eliminare e
     compare un messaggio chiaro
   - La lista carica tutti i clienti anche oltre le 1000 righe per richiesta di Supabase
-  - Verificato nel browser sul database vero (38 controlli); test dei passi precedenti ancora verdi
-  - **Non ancora provato:** passo 6 sul telefono
+  - Verificato nel browser sul database vero; test dei passi precedenti ancora verdi
+- **Nome/ditta e indirizzi divisi (Opus, 28.11.2026):**
+  - Cliente: "Nome e cognome" e "Azienda" (almeno uno dei due), via, NPA e località separati;
+    tutto il resto facoltativo. Lista e home mostrano l'azienda se c'è, sotto la persona
+  - Anche l'indirizzo dell'azienda del titolare (onboarding) è diviso in via, NPA e località
+  - Migrazione `20261127230000_split_names_and_addresses.sql`, applicata al progetto Supabase;
+    i dati esistenti sono stati spostati (nome → `contact_name`, indirizzo → `street`)
+  - Test RLS locali (63) e via API passati; test nel browser di clienti, onboarding, home e menu passati
+  - Provato dal titolare sul telefono: funziona
+  - Da fare al passo 9: nelle impostazioni completare NPA e località dell'azienda
+    (ora c'è solo la via, spostata dal vecchio campo unico)
 
 ## Branch attuale
 `main`

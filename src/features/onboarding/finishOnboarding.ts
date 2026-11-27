@@ -12,5 +12,5 @@ export async function finishOnboarding(userId: string, draft: Draft, language: L
   if (!fullName || !companyName) throw new ValidationError('validation.required');
 
   await updateProfile(userId, { full_name: fullName, language });
-  await createCompany(companyName, draft.companyAddress.trim());
+  await createCompany(companyName, draft);
 }

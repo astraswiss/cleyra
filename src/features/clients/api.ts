@@ -1,17 +1,19 @@
+import type { Address } from '@/lib/address';
 import { ValidationError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
-export type ClientValues = {
-  name: string;
-  address: string | null;
+export type ClientValues = Address & {
+  contact_name: string | null;
+  company_name: string | null;
   phone: string | null;
   email: string | null;
   notes: string | null;
 };
 
-export type Client = ClientValues & { id: string };
+/** display_name is computed by the database: the company if there is one, otherwise the person. */
+export type Client = ClientValues & { id: string; display_name: string };
 
-const fields = 'id, name, address, phone, email, notes';
+const fields = 'id, display_name, contact_name, company_name, street, postal_code, city, phone, email, notes';
 const pageSize = 1000; // Supabase returns at most this many rows per request
 
 // All clients of the company, by name. Loads in pages so none are silently cut off.
@@ -22,7 +24,7 @@ export async function fetchClients(companyId: string) {
       .from('clients')
       .select(fields)
       .eq('company_id', companyId)
-      .order('name')
+      .order('display_name')
       .order('id')
       .range(from, from + pageSize - 1);
     if (error) throw error;

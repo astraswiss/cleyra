@@ -17,8 +17,10 @@ Di conseguenza ogni migrazione deve dare i permessi in modo esplicito: `grant se
 | Colonna | Tipo | Note |
 | --- | --- | --- |
 | id | uuid PK | default `gen_random_uuid()` |
-| name | text not null | |
-| address | text | |
+| name | text not null | nome normale dell'azienda (es. "Mirdita") |
+| street | text | via e numero |
+| postal_code | text | NPA / PLZ (max 10) |
+| city | text | località / Ort |
 | created_at | timestamptz | default `now()` |
 
 ### `profiles`
@@ -48,12 +50,19 @@ Il profilo è personale, cioè non appartiene a un'azienda, quindi qui non c'è 
 | --- | --- | --- |
 | id | uuid PK | |
 | company_id | uuid not null | FK → companies, on delete cascade |
-| name | text not null | |
-| address | text | |
+| contact_name | text | persona: nome e cognome ("Name") |
+| company_name | text | ditta del cliente ("Firma") |
+| display_name | text, **generata** | `company_name` se c'è, altrimenti `contact_name`. Si usa per liste e ordinamento; non si scrive mai |
+| street | text | via e numero |
+| postal_code | text | NPA / PLZ (max 10) |
+| city | text | località / Ort |
 | phone | text | |
 | email | text | |
 | notes | text | |
 | created_at | timestamptz | default `now()` |
+
+- Vincolo: serve **almeno uno** tra `contact_name` e `company_name` (non vuoti). Tutto il resto è facoltativo.
+- Indice su `(company_id, display_name)` per la lista ordinata.
 
 ### `jobs`
 | Colonna | Tipo | Note |
@@ -74,7 +83,7 @@ Il profilo è personale, cioè non appartiene a un'azienda, quindi qui non c'è 
 - La FK è `on delete no action`: un cliente che ha ancora lavori **non si può cancellare**
   (l'app deve chiedere di cancellare prima i lavori), ma cancellare un'intera azienda
   elimina a cascata clienti e lavori. Con `restrict` questa cascata fallirebbe.
-- Limiti di lunghezza sui testi (nome 200, indirizzo 500, note 5000 caratteri) e
+- Limiti di lunghezza sui testi (nomi 200, via 500, NPA 10, località 100, note 5000 caratteri) e
   `duration_minutes` tra 1 e 1440.
 
 ### Relazioni
@@ -100,10 +109,14 @@ semplificare la RLS). PK `(job_id, user_id)`.
 
 Sono funzioni `security definer` con `search_path` fisso. Sono **l'unico modo** per creare membership.
 
-Migrazione: `supabase/migrations/20261127120000_phase1_schema.sql`.
+Migrazioni, in ordine:
+1. `supabase/migrations/20261127120000_phase1_schema.sql`: schema iniziale.
+2. `supabase/migrations/20261127230000_split_names_and_addresses.sql`: nome/ditta dei clienti e
+   indirizzi divisi in via, NPA e località. I dati esistenti passano in `contact_name` e `street`.
 
-- **`create_company(company_name, company_address)`** (Fase 1)
-  - Dall'app: `supabase.rpc('create_company', { company_name, company_address })`.
+- **`create_company(company_name, company_street, company_postal_code, company_city)`** (Fase 1)
+  - Dall'app: `supabase.rpc('create_company', { company_name, company_street, company_postal_code, company_city })`.
+    I campi dell'indirizzo sono facoltativi.
   - Fallisce se l'utente non è autenticato (`not_authenticated`) o ha già una membership
     (`already_member`). Un lock per utente impedisce che due chiamate in parallelo creino due aziende.
   - Crea la riga in `companies` e la membership `owner` per `auth.uid()`.
@@ -124,7 +137,7 @@ L'app non crea profili: li legge e li aggiorna (`update`, non `upsert`).
 
 - `anon` (non loggato): **nessun** accesso a tabelle o funzioni.
 - `authenticated`: `select` dove serve; `insert`/`delete` solo su `clients` e `jobs`;
-  `update` **solo su colonne precise** (mai `id`, `company_id`, `created_at`);
+  `update` **solo su colonne precise** (mai `id`, `company_id`, `created_at`, `display_name`);
   su `memberships` solo `select`; `execute` solo su `create_company` e sugli helper RLS.
 - `service_role` (chiave segreta, solo server e script): tutto, e ignora la RLS.
 

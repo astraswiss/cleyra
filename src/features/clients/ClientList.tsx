@@ -6,6 +6,8 @@ import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { ListRow } from '@/components/ListRow';
 import type { Client } from '@/features/clients/api';
+import { contactLine } from '@/features/clients/draft';
+import { formatAddress } from '@/lib/address';
 import { spacing } from '@/theme';
 
 type ClientListProps = {
@@ -26,8 +28,8 @@ export function ClientList({ total, clients, query }: ClientListProps) {
       keyboardShouldPersistTaps="handled"
       renderItem={({ item }) => (
         <ListRow
-          title={item.name}
-          subtitle={item.address ?? item.phone ?? item.email}
+          title={item.display_name}
+          subtitle={[contactLine(item), formatAddress(item) || item.phone].filter(Boolean).join(' · ')}
           onPress={() => router.push({ pathname: '/clients/[id]', params: { id: item.id } })}
         />
       )}

@@ -1,3 +1,4 @@
+import type { Address } from '@/lib/address';
 import { supabase } from '@/lib/supabase';
 
 export type JobSummary = {
@@ -5,14 +6,14 @@ export type JobSummary = {
   title: string;
   date: string;
   start_time: string | null;
-  client: { name: string; address: string | null };
+  client: Address & { display_name: string };
 };
 
 // Jobs of the company between two dates (inclusive), in chronological order.
 export async function fetchJobsBetween(companyId: string, from: string, to: string) {
   const { data, error } = await supabase
     .from('jobs')
-    .select('id, title, date, start_time, client:clients(name, address)')
+    .select('id, title, date, start_time, client:clients(display_name, street, postal_code, city)')
     .eq('company_id', companyId)
     .gte('date', from)
     .lte('date', to)

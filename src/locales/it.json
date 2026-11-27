@@ -45,14 +45,13 @@
     "nameLabel": "Nome e cognome",
     "companyTitle": "Come si chiama la tua azienda?",
     "companyName": "Nome dell'azienda",
-    "companyAddress": "Indirizzo (facoltativo)",
-    "companyAddressPlaceholder": "Via, NPA Località",
     "languageTitle": "In che lingua vuoi usare Cleyra?",
     "languageText": "Potrai cambiarla più tardi nelle impostazioni.",
     "finish": "Crea l'azienda",
     "doneTitle": "Tutto pronto!",
     "doneText": "{{company}} è pronta. Sei registrato come titolare.",
-    "goHome": "Iniziamo"
+    "goHome": "Iniziamo",
+    "companyAddressHint": "Indirizzo (facoltativo)"
   },
   "home": {
     "greeting": {
@@ -85,19 +84,25 @@
     "newTitle": "Nuovo cliente",
     "editTitle": "Modifica cliente",
     "search": "Cerca clienti",
-    "searchPlaceholder": "Nome, indirizzo o telefono",
+    "searchPlaceholder": "Nome, azienda, indirizzo o telefono",
     "emptyTitle": "Ancora nessun cliente",
     "emptyText": "Aggiungi il tuo primo cliente per pianificare i lavori.",
     "noResults": "Nessun risultato per «{{query}}».",
-    "name": "Nome",
-    "address": "Indirizzo",
     "phone": "Telefono",
     "email": "Email",
     "notes": "Note",
     "delete": "Elimina cliente",
     "deleteTitle": "Eliminare «{{name}}»?",
     "deleteText": "Questa azione non si può annullare.",
-    "notFound": "Cliente non trovato."
+    "notFound": "Cliente non trovato.",
+    "contactName": "Nome e cognome",
+    "companyName": "Azienda",
+    "nameHint": "Nome o azienda: serve almeno uno dei due. Tutto il resto è facoltativo."
+  },
+  "address": {
+    "street": "Via e numero",
+    "postalCode": "NPA",
+    "city": "Località"
   },
   "languages": {
     "de": "Deutsch",
@@ -119,7 +124,7 @@
     "required": "Compila questo campo.",
     "emailInvalid": "Inserisci un indirizzo email valido.",
     "passwordTooShort": "La password deve avere almeno 8 caratteri.",
-    "nameRequired": "Inserisci un nome.",
-    "clientHasJobs": "Questo cliente ha ancora dei lavori e non si può eliminare. Elimina prima i lavori."
+    "clientHasJobs": "Questo cliente ha ancora dei lavori e non si può eliminare. Elimina prima i lavori.",
+    "clientNameRequired": "Inserisci un nome o un'azienda."
   }
 }
