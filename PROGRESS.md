@@ -83,6 +83,8 @@
   - Eliminazione con conferma (aggiunta su richiesta); `DeleteAction` usato anche per i clienti
   - Verificato nel browser sul database vero (45 controlli) e test precedenti ancora verdi
   - Provato dal titolare sul telefono (28.11.2026): funziona tutto
+  - Aggiunti orari rapidi 07:00 / 13:00 / 18:00 (`TimeField`); il campo resta vuoto di default,
+    scelta voluta per non salvare orari sbagliati in aziende con turni diversi
 
 ## Branch attuale
 `main`
@@ -108,3 +110,5 @@ Fase 1, passo 8: calendario (vista giorno e settimana). Non è un punto critico 
 - Ricordare l'ultima lingua scelta anche dopo il logout (ora il login torna alla lingua del dispositivo)
 - Dalla scheda cliente: chiamare il numero, scrivere un'email, aprire l'indirizzo nelle mappe
 - Avvisare se si esce da un modulo con modifiche non salvate
+- Orario di inizio abituale scelto da ogni azienda nelle impostazioni, già compilato nei nuovi lavori
+  (serve una colonna in `companies` → punto critico)

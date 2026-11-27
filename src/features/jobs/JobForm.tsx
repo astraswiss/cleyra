@@ -1,6 +1,5 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { DateField } from '@/components/DateField';
@@ -10,7 +9,7 @@ import type { JobValues } from '@/features/jobs/api';
 import { ClientPicker } from '@/features/jobs/ClientPicker';
 import { toValues, type JobDraft } from '@/features/jobs/draft';
 import { DurationField } from '@/features/jobs/DurationField';
-import { parseTime } from '@/lib/time';
+import { TimeField } from '@/features/jobs/TimeField';
 import { useAsyncAction } from '@/lib/useAsyncAction';
 
 type JobFormProps = {
@@ -38,16 +37,7 @@ export function JobForm({ initial, onSave, children }: JobFormProps) {
         maxLength={200}
       />
       <DateField label={t('jobs.date')} value={draft.date} onChange={(date) => update({ date })} />
-      <TextField
-        label={t('jobs.startTime')}
-        placeholder={t('jobs.timePlaceholder')}
-        value={draft.time}
-        onChangeText={(time) => update({ time })}
-        // "830" becomes "08:30" when leaving the field.
-        onBlur={() => update({ time: parseTime(draft.time) ?? draft.time })}
-        keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
-        maxLength={5}
-      />
+      <TimeField value={draft.time} onChange={(time) => update({ time })} />
       <DurationField value={draft.duration} onChange={(duration) => update({ duration })} />
       <TextField
         label={t('jobs.notes')}
