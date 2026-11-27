@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "Cleyra",
+    "tagline": "Clienti, lavori, ore e fatture QR in un'unica app."
+  },
+  "setup": {
+    "inProgress": "L'app è in preparazione."
+  }
+}

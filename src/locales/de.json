@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "Cleyra",
+    "tagline": "Kunden, Einsätze, Stunden und QR-Rechnungen in einer App."
+  },
+  "setup": {
+    "inProgress": "Die App wird gerade eingerichtet."
+  }
+}
