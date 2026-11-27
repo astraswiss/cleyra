@@ -8,8 +8,6 @@
     "back": "Zurück",
     "retry": "Erneut versuchen",
     "loading": "Wird geladen …",
-    "comingSoonTitle": "Kommt bald",
-    "comingSoonText": "Dieser Bereich ist noch in Arbeit.",
     "save": "Speichern",
     "cancel": "Abbrechen",
     "delete": "Löschen",
@@ -166,6 +164,12 @@
     "postalCode": "PLZ",
     "city": "Ort"
   },
+  "settings": {
+    "company": "Firma",
+    "profile": "Ihr Profil",
+    "language": "Sprache",
+    "saved": "Änderungen gespeichert."
+  },
   "languages": {
     "de": "Deutsch",
     "it": "Italiano"
@@ -192,6 +196,8 @@
     "titleRequired": "Bitte geben Sie einen Titel ein.",
     "timeInvalid": "Bitte geben Sie eine Uhrzeit wie 08:30 ein.",
     "durationInvalid": "Bitte geben Sie die Dauer in Stunden ein, z. B. 2 oder 1.5 (höchstens 24).",
-    "mapsFailed": "Die Karten konnten nicht geöffnet werden."
+    "mapsFailed": "Die Karten konnten nicht geöffnet werden.",
+    "companyNameRequired": "Bitte geben Sie den Firmennamen ein.",
+    "ownerNameRequired": "Bitte geben Sie Ihren Namen ein."
   }
 }

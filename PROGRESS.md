@@ -97,17 +97,28 @@
     lavori hanno un cerchio grigio (numero in grassetto), il selezionato è nero, oggi ha il bordo; più
     spazio tra le righe
 
+- **Passo 9 – impostazioni:**
+  - Nome e indirizzo dell'azienda (via, NPA, località) e nome del titolare, salvati insieme;
+    obbligatori solo i due nomi
+  - Lingua: si applica e si salva subito; se il salvataggio fallisce torna quella di prima
+  - Logout in fondo; `src/features/settings/`
+  - Corretti due difetti: (1) un ricaricamento fallito del profilo non porta più alla schermata di
+    errore; (2) una risposta lenta e vecchia non riporta più l'app alla lingua precedente
+    (`AuthProvider`). Sul web ora la lingua/il giorno selezionato è segnalato ai lettori di schermo
+  - Verificato nel browser sul database vero (30 controlli), anche senza rete; tutti i test
+    precedenti ancora verdi
+  - **Non ancora provato:** sul telefono
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 9: impostazioni (nome e indirizzo dell'azienda, nome del titolare, lingua, logout).
-Non è un punto critico (Sonnet): il database permette già al titolare di modificare questi campi.
+Fase 1, passo 10 (ultimo): passata di qualità (stati vuoti e di caricamento, errori, schermi piccoli
+e desktop) + `README.md`. Poi verificare uno per uno i punti della "Definizione di fatto".
+Non è un punto critico (Sonnet).
 
 ## Da ricordare nei prossimi passi
-- Passo 9: c'è già il logout. Riusare `AddressFields` (l'azienda del titolare ha solo la via: NPA e
-  località sono da completare), `LanguagePicker`, `updateProfile` e `setLanguage`; dopo il salvataggio
-  chiamare `refresh()` di `useAuth`.
+- Passo 10: da completare a mano nelle impostazioni NPA e località dell'azienda del titolare.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.
 - Passo 10: scrivere il `README.md`; sostituire le icone provvisorie di Expo in `assets/`.

@@ -16,6 +16,29 @@ export async function fetchMembership(userId: string): Promise<Membership | null
   return data;
 }
 
+export type CompanyValues = {
+  name: string;
+  street: string | null;
+  postal_code: string | null;
+  city: string | null;
+};
+
+export async function fetchCompany(companyId: string): Promise<CompanyValues> {
+  const { data, error } = await supabase
+    .from('companies')
+    .select('name, street, postal_code, city')
+    .eq('id', companyId)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+// Only the owner may do this (row level security).
+export async function updateCompany(companyId: string, values: CompanyValues) {
+  const { error } = await supabase.from('companies').update(values).eq('id', companyId).select('id').single();
+  if (error) throw error;
+}
+
 // Creates the company and makes the current user its owner (database function).
 // "already_member" means the company already exists (e.g. a retry after a lost
 // response), so it counts as success.

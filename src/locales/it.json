@@ -8,8 +8,6 @@
     "back": "Indietro",
     "retry": "Riprova",
     "loading": "Caricamento …",
-    "comingSoonTitle": "In arrivo",
-    "comingSoonText": "Stiamo ancora lavorando a questa sezione.",
     "save": "Salva",
     "cancel": "Annulla",
     "delete": "Elimina",
@@ -166,6 +164,12 @@
     "postalCode": "NPA",
     "city": "Località"
   },
+  "settings": {
+    "company": "Azienda",
+    "profile": "Il tuo profilo",
+    "language": "Lingua",
+    "saved": "Modifiche salvate."
+  },
   "languages": {
     "de": "Deutsch",
     "it": "Italiano"
@@ -192,6 +196,8 @@
     "titleRequired": "Inserisci un titolo.",
     "timeInvalid": "Inserisci un orario come 08:30.",
     "durationInvalid": "Inserisci la durata in ore, per esempio 2 o 1,5 (massimo 24).",
-    "mapsFailed": "Non è stato possibile aprire le mappe."
+    "mapsFailed": "Non è stato possibile aprire le mappe.",
+    "companyNameRequired": "Inserisci il nome dell'azienda.",
+    "ownerNameRequired": "Inserisci il tuo nome."
   }
 }

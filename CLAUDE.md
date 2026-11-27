@@ -83,7 +83,7 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] **Calendario:** vista del mese con tutti i giorni (un puntino segna i giorni con lavori) e sotto i lavori del giorno scelto, con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro, che parte dal giorno scelto. (Cambiato il 28.11.2026: la vista mese + giorno sostituisce le viste giorno e settimana.)
 - [x] **Clienti:** lista con ricerca, creazione, modifica ed eliminazione (con conferma)
 - [x] **Lavori:** creazione e modifica con cliente (picker), titolo, data, ora di inizio, durata e note. Il dettaglio mostra l'indirizzo, che si apre nelle mappe. Eliminazione con conferma (aggiunta il 28.11.2026, serve anche per poter eliminare un cliente).
-- [ ] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
+- [x] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
 
 **Navigazione**
 - [x] Menu laterale (drawer) aperto dal pulsante in alto a sinistra, senza tab in basso: Home, Calendario, Clienti, Impostazioni

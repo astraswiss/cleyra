@@ -22,6 +22,7 @@ export function LanguagePicker({ value, onChange }: LanguagePickerProps) {
             key={language}
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
+            aria-checked={selected} // web ignores accessibilityState
             onPress={() => onChange(language)}
             style={[styles.option, selected && styles.selected]}
           >

@@ -58,6 +58,7 @@ export function MonthGrid({ month, onMonthChange, selected, onSelect, marked }: 
                 accessibilityRole="button"
                 accessibilityLabel={busy ? `${formatDate(date)}, ${t('calendar.hasJobs')}` : formatDate(date)}
                 accessibilityState={{ selected: active }}
+                aria-selected={active} // web ignores accessibilityState
                 onPress={() => onSelect(date)}
                 style={styles.day}
               >

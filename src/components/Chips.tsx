@@ -21,6 +21,7 @@ export function Chips<T extends string | number>({ options, selected, onSelect }
             accessibilityRole="button"
             accessibilityLabel={option.label}
             accessibilityState={{ selected: active }}
+            aria-selected={active} // web ignores accessibilityState
             onPress={() => onSelect(option.value)}
             style={[styles.chip, active && styles.active]}
           >

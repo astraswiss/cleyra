@@ -14,7 +14,7 @@ export type AuthState =
   | { status: 'signedIn'; userId: string; profile: Profile | null; membership: Membership | null };
 
 type AuthContextValue = AuthState & {
-  /** Reloads profile and membership (e.g. after creating the company). */
+  /** Reloads profile and membership (e.g. after creating the company). Throws if it fails. */
   refresh: () => Promise<void>;
 };
 
@@ -35,20 +35,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  const latestLoad = useRef(0);
   const load = useCallback(async (id: string) => {
+    const request = ++latestLoad.current;
+    // Outdated: the user changed, or a newer load started (a slow answer must not undo newer data).
+    const outdated = () => currentUserId.current !== id || request !== latestLoad.current;
     try {
       const [profile, membership] = await Promise.all([fetchProfile(id), fetchMembership(id)]);
-      if (currentUserId.current !== id) return; // the user changed meanwhile
+      if (outdated()) return;
       if (profile && isLanguage(profile.language)) await setLanguage(profile.language);
       setLoaded({ userId: id, account: { profile, membership } });
-    } catch {
-      if (currentUserId.current === id) setLoaded({ userId: id, account: 'error' });
+    } catch (error) {
+      if (outdated()) return;
+      // A failed reload keeps what was already loaded; only a failed first load is an error screen.
+      setLoaded((previous) =>
+        previous?.userId === id && previous.account !== 'error'
+          ? previous
+          : { userId: id, account: 'error' },
+      );
+      throw error;
     }
   }, []);
 
   useEffect(() => {
     currentUserId.current = userId;
-    if (userId) void load(userId);
+    if (userId) load(userId).catch(() => {}); // shown by the error screen
   }, [userId, load]);
 
   const refresh = useCallback(async () => {
