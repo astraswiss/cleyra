@@ -7,9 +7,10 @@ export const spacing = {
   xxl: 48,
 } as const;
 
+// Small, Notion-like corners.
 export const radius = {
-  sm: 8,
-  md: 12,
+  sm: 4,
+  md: 6,
   pill: 999,
 } as const;
 

@@ -1,11 +1,11 @@
-// Neutral Notion-like palette with a single accent color.
+// Neutral Notion-like palette: warm greys, black accent.
 export const colors = {
   background: '#FFFFFF',
-  surface: '#F7F6F3',
-  border: '#E9E9E7',
+  surface: '#F7F7F5', // cards, selected rows, pressed states
+  border: '#E3E2E0',
   text: '#37352F',
-  textMuted: '#6F6E69',
-  accent: '#0F766E',
+  textMuted: '#787774',
+  accent: '#191919',
   onAccent: '#FFFFFF',
-  danger: '#C4392F',
+  danger: '#D44C47',
 } as const;
