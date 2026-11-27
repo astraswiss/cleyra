@@ -4,13 +4,16 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useTranslation } from 'react-i18next';
 
+import { AuthProvider } from '@/features/auth/AuthProvider';
 import { colors } from '@/theme';
 
+// Who may see which group (auth / onboarding / app) is decided by AuthGate
+// inside each group's _layout.tsx.
 export default function RootLayout() {
   const { t } = useTranslation();
 
   return (
-    <>
+    <AuthProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -19,6 +22,6 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       />
-    </>
+    </AuthProvider>
   );
 }

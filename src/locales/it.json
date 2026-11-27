@@ -3,7 +3,70 @@
     "name": "Cleyra",
     "tagline": "Clienti, lavori, ore e fatture QR in un'unica app."
   },
-  "setup": {
-    "inProgress": "L'app è in preparazione."
+  "common": {
+    "next": "Avanti",
+    "back": "Indietro",
+    "retry": "Riprova",
+    "loading": "Caricamento …"
+  },
+  "auth": {
+    "loginTitle": "Accedi",
+    "registerTitle": "Crea un account",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Almeno 8 caratteri",
+    "loginButton": "Accedi",
+    "registerButton": "Crea account",
+    "noAccount": "Non hai un account?",
+    "toRegister": "Registrati",
+    "haveAccount": "Hai già un account?",
+    "toLogin": "Accedi",
+    "checkEmail": "Ti abbiamo inviato un'email. Conferma il tuo indirizzo e poi accedi.",
+    "logout": "Esci"
+  },
+  "onboarding": {
+    "welcomeTitle": "Benvenuto in Cleyra",
+    "welcomeText": "Configura la tua azienda in meno di 2 minuti.",
+    "createCompany": "Crea la mia azienda",
+    "progress": "Passo {{current}} di {{total}}",
+    "nameTitle": "Come ti chiami?",
+    "nameLabel": "Nome e cognome",
+    "companyTitle": "Come si chiama la tua azienda?",
+    "companyName": "Nome dell'azienda",
+    "companyAddress": "Indirizzo (facoltativo)",
+    "companyAddressPlaceholder": "Via, NPA Località",
+    "languageTitle": "In che lingua vuoi usare Cleyra?",
+    "languageText": "Potrai cambiarla più tardi nelle impostazioni.",
+    "finish": "Crea l'azienda",
+    "doneTitle": "Tutto pronto!",
+    "doneText": "{{company}} è pronta. Sei registrato come titolare.",
+    "goHome": "Iniziamo"
+  },
+  "home": {
+    "greeting": "Ciao, {{name}}",
+    "greetingNoName": "Ciao",
+    "firstClientTitle": "Aggiungi il tuo primo cliente",
+    "firstClientText": "Con i tuoi clienti potrai poi pianificare i lavori."
+  },
+  "languages": {
+    "de": "Deutsch",
+    "it": "Italiano"
+  },
+  "errors": {
+    "invalidCredentials": "Email o password non corretti.",
+    "emailTaken": "Esiste già un account con questa email. Accedi.",
+    "weakPassword": "Questa password è troppo debole. Scegline una più lunga.",
+    "invalidEmail": "Questo indirizzo email non è valido.",
+    "emailNotConfirmed": "Conferma prima il tuo indirizzo email.",
+    "tooManyRequests": "Troppi tentativi. Aspetta un momento.",
+    "signupDisabled": "Al momento non è possibile registrarsi.",
+    "network": "Nessuna connessione. Controlla internet e riprova.",
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "loadFailed": "Non è stato possibile caricare i tuoi dati."
+  },
+  "validation": {
+    "required": "Compila questo campo.",
+    "emailInvalid": "Inserisci un indirizzo email valido.",
+    "passwordTooShort": "La password deve avere almeno 8 caratteri."
   }
 }

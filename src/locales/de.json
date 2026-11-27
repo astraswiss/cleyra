@@ -3,7 +3,70 @@
     "name": "Cleyra",
     "tagline": "Kunden, Einsätze, Stunden und QR-Rechnungen in einer App."
   },
-  "setup": {
-    "inProgress": "Die App wird gerade eingerichtet."
+  "common": {
+    "next": "Weiter",
+    "back": "Zurück",
+    "retry": "Erneut versuchen",
+    "loading": "Wird geladen …"
+  },
+  "auth": {
+    "loginTitle": "Anmelden",
+    "registerTitle": "Konto erstellen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen",
+    "loginButton": "Anmelden",
+    "registerButton": "Konto erstellen",
+    "noAccount": "Noch kein Konto?",
+    "toRegister": "Jetzt registrieren",
+    "haveAccount": "Schon ein Konto?",
+    "toLogin": "Anmelden",
+    "checkEmail": "Wir haben Ihnen eine E-Mail geschickt. Bestätigen Sie Ihre Adresse und melden Sie sich dann an.",
+    "logout": "Abmelden"
+  },
+  "onboarding": {
+    "welcomeTitle": "Willkommen bei Cleyra",
+    "welcomeText": "Richten Sie Ihre Firma in weniger als 2 Minuten ein.",
+    "createCompany": "Meine Firma erstellen",
+    "progress": "Schritt {{current}} von {{total}}",
+    "nameTitle": "Wie heissen Sie?",
+    "nameLabel": "Vor- und Nachname",
+    "companyTitle": "Wie heisst Ihre Firma?",
+    "companyName": "Firmenname",
+    "companyAddress": "Adresse (optional)",
+    "companyAddressPlaceholder": "Strasse, PLZ Ort",
+    "languageTitle": "In welcher Sprache möchten Sie Cleyra nutzen?",
+    "languageText": "Sie können die Sprache später in den Einstellungen ändern.",
+    "finish": "Firma erstellen",
+    "doneTitle": "Alles bereit!",
+    "doneText": "{{company}} ist eingerichtet. Sie sind als Inhaber angemeldet.",
+    "goHome": "Los geht's"
+  },
+  "home": {
+    "greeting": "Hallo, {{name}}",
+    "greetingNoName": "Hallo",
+    "firstClientTitle": "Fügen Sie Ihren ersten Kunden hinzu",
+    "firstClientText": "Mit Ihren Kunden können Sie danach Einsätze planen."
+  },
+  "languages": {
+    "de": "Deutsch",
+    "it": "Italiano"
+  },
+  "errors": {
+    "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+    "emailTaken": "Für diese E-Mail gibt es bereits ein Konto. Bitte melden Sie sich an.",
+    "weakPassword": "Dieses Passwort ist zu schwach. Bitte wählen Sie ein längeres.",
+    "invalidEmail": "Diese E-Mail-Adresse ist ungültig.",
+    "emailNotConfirmed": "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse.",
+    "tooManyRequests": "Zu viele Versuche. Bitte warten Sie einen Moment.",
+    "signupDisabled": "Registrierungen sind zurzeit nicht möglich.",
+    "network": "Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "loadFailed": "Ihre Daten konnten nicht geladen werden."
+  },
+  "validation": {
+    "required": "Bitte füllen Sie dieses Feld aus.",
+    "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen."
   }
 }

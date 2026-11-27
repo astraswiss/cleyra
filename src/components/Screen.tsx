@@ -1,14 +1,26 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, maxContentWidth, spacing } from '@/theme';
 
-// Base layout of every screen: safe area, padding and a centered column on desktop.
+// Base layout of every screen: safe area, scrolling, keyboard space,
+// padding and a centered column on desktop.
 export function Screen({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>{children}</View>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          {children}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -18,8 +30,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+  flex: { flex: 1 },
   content: {
-    flex: 1,
+    flexGrow: 1,
     width: '100%',
     maxWidth: maxContentWidth,
     alignSelf: 'center',

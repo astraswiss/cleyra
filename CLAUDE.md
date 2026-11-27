@@ -65,11 +65,11 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] Funzione sicura `create_company(company_name, company_address)`: crea l'azienda e rende l'utente `owner` in un solo passaggio
 
 **Auth e onboarding**
-- [ ] Registrazione e login con email + password (Supabase Auth), logout
-- [ ] Al primo login senza membership si apre l'onboarding. Schermata di benvenuto con il pulsante grande "Crea la mia azienda" (il secondo pulsante "Ho un codice invito" arriva nella Fase 1.5).
-- [ ] Percorso azienda: una domanda per schermata con indicatore di avanzamento e pulsante "Avanti". I passi sono: nome completo → nome e indirizzo dell'azienda → lingua dell'app → fatto.
-- [ ] Alla fine l'utente diventa `owner` e arriva sulla home vuota con l'invito "Aggiungi il tuo primo cliente"
-- [ ] La lingua scelta si applica subito e viene salvata in `profiles`
+- [x] Registrazione e login con email + password (Supabase Auth), logout
+- [x] Al primo login senza membership si apre l'onboarding. Schermata di benvenuto con il pulsante grande "Crea la mia azienda" (il secondo pulsante "Ho un codice invito" arriva nella Fase 1.5).
+- [x] Percorso azienda: una domanda per schermata con indicatore di avanzamento e pulsante "Avanti". I passi sono: nome completo → nome e indirizzo dell'azienda → lingua dell'app → fatto.
+- [x] Alla fine l'utente diventa `owner` e arriva sulla home vuota con l'invito "Aggiungi il tuo primo cliente"
+- [x] La lingua scelta si applica subito e viene salvata in `profiles`
 
 **Home (layout stile chat, pronto per l'AI futura)**
 - [ ] In alto: pulsante menu (apre il drawer) a sinistra, avatar/impostazioni a destra
