@@ -5,7 +5,7 @@ import { Chips } from '@/components/Chips';
 import { MonthGrid } from '@/components/MonthGrid';
 import { SelectField } from '@/components/SelectField';
 import { Sheet } from '@/components/Sheet';
-import { addDays, formatDate, weekdayKey, zurichDate } from '@/lib/dates';
+import { addDays, formatDate, startOfMonth, weekdayKey, zurichDate } from '@/lib/dates';
 
 type DateFieldProps = {
   label: string;
@@ -17,10 +17,16 @@ type DateFieldProps = {
 export function DateField({ label, value, onChange }: DateFieldProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [month, setMonth] = useState(() => startOfMonth(value));
   const today = zurichDate();
   const choose = (date: string) => {
     onChange(date);
     setOpen(false);
+  };
+  // The calendar always opens on the month of the current value.
+  const show = () => {
+    setMonth(startOfMonth(value));
+    setOpen(true);
   };
 
   return (
@@ -28,7 +34,7 @@ export function DateField({ label, value, onChange }: DateFieldProps) {
       <SelectField
         label={label}
         value={`${t(`calendar.weekdaysShort.${weekdayKey(value)}`)} ${formatDate(value)}`}
-        onPress={() => setOpen(true)}
+        onPress={show}
       />
       <Sheet visible={open} title={label} onClose={() => setOpen(false)}>
         <Chips
@@ -39,8 +45,7 @@ export function DateField({ label, value, onChange }: DateFieldProps) {
           selected={value}
           onSelect={choose}
         />
-        {/* Mounted only when open, so it starts on the month of the current value. */}
-        {open ? <MonthGrid selected={value} onSelect={choose} /> : null}
+        <MonthGrid month={month} onMonthChange={setMonth} selected={value} onSelect={choose} />
       </Sheet>
     </>
   );

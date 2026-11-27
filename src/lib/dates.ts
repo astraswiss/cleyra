@@ -61,6 +61,13 @@ export function weekdayKey(date: string) {
   return weekdayKeys[(new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7];
 }
 
+/** True for a real date written as "YYYY-MM-DD" (e.g. a value coming from a web link). */
+export function isDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  return !Number.isNaN(time) && new Date(time).toISOString().startsWith(value);
+}
+
 export function startOfMonth(date: string) {
   return `${date.slice(0, 7)}-01`;
 }

@@ -104,6 +104,8 @@
     "noAddress": "Nessun indirizzo"
   },
   "calendar": {
+    "hasJobs": "con lavori",
+    "noJobsDay": "In questo giorno non c'è niente in programma.",
     "previousMonth": "Mese precedente",
     "nextMonth": "Mese successivo",
     "weekdaysShort": {

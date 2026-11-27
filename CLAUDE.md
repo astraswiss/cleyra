@@ -80,7 +80,7 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] Azione ben visibile "+ Nuovo lavoro"
 
 **Funzioni del titolare**
-- [ ] **Calendario:** vista giorno e vista settimana. Mostra i lavori con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro.
+- [x] **Calendario:** vista del mese con tutti i giorni (un puntino segna i giorni con lavori) e sotto i lavori del giorno scelto, con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro, che parte dal giorno scelto. (Cambiato il 28.11.2026: la vista mese + giorno sostituisce le viste giorno e settimana.)
 - [x] **Clienti:** lista con ricerca, creazione, modifica ed eliminazione (con conferma)
 - [x] **Lavori:** creazione e modifica con cliente (picker), titolo, data, ora di inizio, durata e note. Il dettaglio mostra l'indirizzo, che si apre nelle mappe. Eliminazione con conferma (aggiunta il 28.11.2026, serve anche per poter eliminare un cliente).
 - [ ] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
@@ -99,7 +99,7 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 
 La Fase 1 è finita quando:
 1. Un nuovo utente si registra, completa l'onboarding in meno di 2 minuti e arriva sulla home come `owner`.
-2. Il titolare può creare, modificare, cercare ed eliminare clienti, e creare e modificare lavori che compaiono nella home (Oggi/Domani) e nel calendario (giorno e settimana).
+2. Il titolare può creare, modificare, cercare ed eliminare clienti, e creare e modificare lavori che compaiono nella home (Oggi/Domani) e nel calendario (mese e giorno).
 3. **Test RLS con due aziende:** l'utente dell'azienda A non può leggere né modificare nessun dato dell'azienda B, né dall'app né con chiamate dirette all'API Supabase.
 4. Un utente senza membership non può scriversi da solo una membership. L'unica strada per diventare owner è `create_company`.
 5. Nel codice non ci sono testi dell'interfaccia scritti fissi: `de.json` e `it.json` hanno le stesse chiavi e cambiando lingua cambia tutta l'interfaccia.
@@ -115,7 +115,7 @@ La Fase 1 è finita quando:
 5. Home in stile chat con `AskBar` disattivata
 6. Clienti (lista, ricerca, CRUD)
 7. Lavori (creazione, modifica, dettaglio)
-8. Calendario (vista giorno e settimana)
+8. Calendario (vista mese con i lavori del giorno scelto)
 9. Impostazioni
 10. Passata di qualità (stati vuoti e di caricamento, errori, schermi piccoli e desktop) + `README.md`
 

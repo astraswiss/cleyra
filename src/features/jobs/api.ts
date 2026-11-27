@@ -25,20 +25,29 @@ export type Job = JobValues & {
 
 const clientAddress = 'display_name, street, postal_code, city';
 
+const pageSize = 1000; // Supabase returns at most this many rows per request
+
 // Jobs of the company between two dates (inclusive), in chronological order.
+// Loads in pages: a busy company can have more than 1000 jobs in a month.
 export async function fetchJobsBetween(companyId: string, from: string, to: string) {
-  const { data, error } = await supabase
-    .from('jobs')
-    .select(`id, title, date, start_time, client:clients(${clientAddress})`)
-    .eq('company_id', companyId)
-    .gte('date', from)
-    .lte('date', to)
-    .order('date')
-    .order('start_time', { nullsFirst: false })
-    .order('created_at');
-  if (error) throw error;
-  // Each job has exactly one client, so "client" is an object (the untyped client assumes a list).
-  return data as unknown as JobSummary[];
+  const jobs: JobSummary[] = [];
+  for (let start = 0; ; start += pageSize) {
+    const { data, error } = await supabase
+      .from('jobs')
+      .select(`id, title, date, start_time, client:clients(${clientAddress})`)
+      .eq('company_id', companyId)
+      .gte('date', from)
+      .lte('date', to)
+      .order('date')
+      .order('start_time', { nullsFirst: false })
+      .order('created_at')
+      .order('id') // a fixed order, so pages never overlap
+      .range(start, start + pageSize - 1);
+    if (error) throw error;
+    // Each job has exactly one client, so "client" is an object (the untyped client assumes a list).
+    jobs.push(...(data as unknown as JobSummary[]));
+    if (data.length < pageSize) return jobs;
+  }
 }
 
 // null when the job does not exist (or belongs to another company).

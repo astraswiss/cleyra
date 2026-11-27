@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,12 +9,14 @@ import { useCompanyId } from '@/features/auth/AuthProvider';
 import { addJob, type JobValues } from '@/features/jobs/api';
 import { emptyDraft } from '@/features/jobs/draft';
 import { JobForm } from '@/features/jobs/JobForm';
-import { zurichDate } from '@/lib/dates';
+import { isDate, zurichDate } from '@/lib/dates';
 
 export default function NewJobScreen() {
   const { t } = useTranslation();
   const companyId = useCompanyId();
-  const [initial] = useState(() => emptyDraft(zurichDate()));
+  // The calendar passes the selected day; otherwise the job starts today.
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const [initial] = useState(() => emptyDraft(isDate(date) ? date : zurichDate()));
   const save = useCallback(
     async (values: JobValues) => {
       const id = await addJob(companyId, values);

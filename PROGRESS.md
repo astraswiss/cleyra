@@ -86,17 +86,28 @@
   - Aggiunti orari rapidi 07:00 / 13:00 / 18:00 (`TimeField`); il campo resta vuoto di default,
     scelta voluta per non salvare orari sbagliati in aziende con turni diversi
 
+- **Passo 8 – calendario:**
+  - Vista mese + giorno (scelta dal titolare al posto di giorno/settimana): puntino sui giorni con
+    lavori, sotto i lavori del giorno scelto, "Oggi", "+ Nuovo lavoro" che parte dal giorno scelto
+  - `app/(app)/(drawer)/calendar.tsx`, `src/features/calendar/useCalendar.ts`; il calendario
+    `MonthGrid` è lo stesso usato per scegliere la data nel modulo lavoro
+  - I lavori si caricano a pagine, anche oltre 1000 in un mese
+  - Verificato nel browser sul database vero (27 controlli) e test precedenti ancora verdi
+  - Provato dal titolare sul telefono: i puntini davano fastidio. Ora **niente puntini**: i giorni con
+    lavori hanno un cerchio grigio (numero in grassetto), il selezionato è nero, oggi ha il bordo; più
+    spazio tra le righe
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 8: calendario (vista giorno e settimana). Non è un punto critico (Sonnet).
+Fase 1, passo 9: impostazioni (nome e indirizzo dell'azienda, nome del titolare, lingua, logout).
+Non è un punto critico (Sonnet): il database permette già al titolare di modificare questi campi.
 
 ## Da ricordare nei prossimi passi
-- Passo 8: riusare `fetchJobsBetween`, `JobCard`, `useFocusQuery` e le funzioni di `src/lib/dates.ts`
-  (`weekdayKey`, `addDays`, `monthKeys`). Dal calendario "+ Nuovo lavoro" dovrebbe partire dal giorno
-  scelto (`jobs/new` ora parte sempre da oggi).
-- Passo 9: nelle impostazioni c'è già il logout.
+- Passo 9: c'è già il logout. Riusare `AddressFields` (l'azienda del titolare ha solo la via: NPA e
+  località sono da completare), `LanguagePicker`, `updateProfile` e `setLanguage`; dopo il salvataggio
+  chiamare `refresh()` di `useAuth`.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.
 - Passo 10: scrivere il `README.md`; sostituire le icone provvisorie di Expo in `assets/`.
@@ -112,3 +123,7 @@ Fase 1, passo 8: calendario (vista giorno e settimana). Non è un punto critico 
 - Avvisare se si esce da un modulo con modifiche non salvate
 - Orario di inizio abituale scelto da ogni azienda nelle impostazioni, già compilato nei nuovi lavori
   (serve una colonna in `companies` → punto critico)
+- **Rivedere l'aspetto del calendario** (28.11.2026): così com'è non convince del tutto il titolare,
+  si tiene per ora. Già provati: puntini nel riquadro (soffocati), puntino sotto un cerchio, cerchio
+  grigio senza puntini (attuale). Tenere conto che su telefoni piccoli i lavori del giorno stanno sotto
+  il mese e si vedono scorrendo (`src/components/MonthGrid.tsx`)

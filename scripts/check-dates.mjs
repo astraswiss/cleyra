@@ -9,6 +9,7 @@ import {
   formatDate,
   formatDayMonth,
   formatTime,
+  isDate,
   monthWeeks,
   weekdayKey,
   weekdayKeys,
@@ -64,6 +65,12 @@ for (let month = '2025-01-01'; month < '2036-01-01'; month = addMonths(month, 1)
     assert.equal(week.length, 7, month);
     week.forEach((day, column) => day && assert.equal(weekdayKeys.indexOf(weekdayKey(day)), column, day));
   }
+}
+
+// Dates coming from web links are checked before use.
+for (let day = '2025-01-01'; day < '2036-01-01'; day = addDays(day, 1)) assert.ok(isDate(day), day);
+for (const value of ['2026-02-29', '2026-13-01', '2026-1-1', 'abc', '', undefined, ['2026-01-01']]) {
+  assert.equal(isDate(value), false, String(value));
 }
 
 // Start time and duration as typed by the user.
