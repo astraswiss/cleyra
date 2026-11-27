@@ -86,8 +86,8 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [ ] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
 
 **Navigazione**
-- [ ] Menu laterale (drawer) aperto dal pulsante in alto a sinistra, senza tab in basso: Home, Calendario, Clienti, Impostazioni
-- [ ] Su web desktop il drawer resta aperto come sidebar
+- [x] Menu laterale (drawer) aperto dal pulsante in alto a sinistra, senza tab in basso: Home, Calendario, Clienti, Impostazioni
+- [x] Su web desktop il drawer resta aperto come sidebar
 
 **Qualità**
 - [ ] Stati di caricamento e stati vuoti in ogni schermata

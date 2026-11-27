@@ -1,7 +1,8 @@
 // Neutral Notion-like palette: warm greys, black accent.
 export const colors = {
   background: '#FFFFFF',
-  surface: '#F7F7F5', // cards, selected rows, pressed states
+  surface: '#F7F7F5', // cards, sidebar, pressed states
+  surfaceActive: '#EBEBE9', // current item in the side menu
   border: '#E3E2E0',
   text: '#37352F',
   textMuted: '#787774',

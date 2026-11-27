@@ -16,3 +16,7 @@ export const radius = {
 
 // Keeps screens readable on wide desktop windows.
 export const maxContentWidth = 720;
+
+// Side menu: from this window width on (web) it stays open.
+export const sidebarBreakpoint = 900;
+export const sidebarWidth = 260;

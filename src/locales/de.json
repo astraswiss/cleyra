@@ -7,7 +7,16 @@
     "next": "Weiter",
     "back": "Zurück",
     "retry": "Erneut versuchen",
-    "loading": "Wird geladen …"
+    "loading": "Wird geladen …",
+    "comingSoonTitle": "Kommt bald",
+    "comingSoonText": "Dieser Bereich ist noch in Arbeit."
+  },
+  "nav": {
+    "home": "Start",
+    "calendar": "Kalender",
+    "clients": "Kunden",
+    "settings": "Einstellungen",
+    "openMenu": "Menü öffnen"
   },
   "auth": {
     "loginTitle": "Anmelden",

@@ -33,18 +33,27 @@
 - **Fix:** testo dei campi (`TextField`) centrato in verticale. Verificato sul web; su iOS/Android da
   ricontrollare con Expo Go
 
+- **Passo 4 – navigazione:**
+  - `app/(app)/_layout.tsx` = Stack con dentro il drawer `app/(app)/(drawer)/` (Home, Calendario,
+    Clienti, Impostazioni)
+  - Telefono: pulsante menu in alto a sinistra (`MenuButton`). Web da 900px di larghezza: sidebar
+    sempre aperta (`useHasSidebar`, `sidebarBreakpoint` in `src/theme/`)
+  - Calendario, Clienti e Impostazioni sono schermate provvisorie "In arrivo"
+  - Verificato nel browser (360×640 e 1280×800, anche ridimensionando): 21 controlli di navigazione
+    passati, test di registrazione/onboarding ancora verde
+  - **Non ancora provato:** menu e gesti su Expo Go
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 4: navigazione con drawer (sidebar su desktop). Non è un punto critico: si può tornare a Sonnet.
+Fase 1, passo 5: home in stile chat con `AskBar` disattivata. Non è un punto critico (Sonnet).
 
 ## Da ricordare nei prossimi passi
-- Passo 4: il drawer si importa da `expo-router/drawer`; servono `react-native-gesture-handler`,
-  `react-native-reanimated` e `react-native-worklets`. Il logout della home provvisoria va poi
-  spostato nelle impostazioni (passo 9).
-- Passo 4/5: il generatore delle route tipizzate elenca la home come `/index` invece di `/`;
-  in `AuthGate.tsx` c'è un cast `'/' as Href`. A runtime `/` funziona (verificato).
+- Passo 5: la home mostra "Oggi" e "Domani" con i lavori, che si possono creare solo dal passo 7:
+  per ora si vedranno gli stati vuoti. Aggiungere avatar/impostazioni in alto a destra.
+- Passo 6-7: le schermate di dettaglio vanno nello Stack di `app/(app)/`, accanto a `(drawer)`.
+- Passo 9: spostare il logout dalla home alle impostazioni.
 - Passo 6: un cliente con lavori non si può cancellare (errore di foreign key): mostrare un messaggio chiaro.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.

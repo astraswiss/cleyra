@@ -10,7 +10,7 @@ export type Area = 'auth' | 'onboarding' | 'app';
 const areaStart: Record<Area, Href> = {
   auth: '/login',
   onboarding: '/welcome',
-  app: '/' as Href,
+  app: '/',
 };
 
 // THE redirect rules of the app, in one place:
