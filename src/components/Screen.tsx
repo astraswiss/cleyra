@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, maxContentWidth, spacing } from '@/theme';
@@ -19,10 +19,8 @@ type ScreenProps = {
 export function Screen({ children, header, footer, scrollable = true }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* "padding" on Android too: the window no longer resizes for the keyboard. */}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {header ? <View style={[styles.column, styles.header]}>{header}</View> : null}
         {scrollable ? (
           <ScrollView

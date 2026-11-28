@@ -109,19 +109,44 @@
     precedenti ancora verdi
   - **Non ancora provato:** sul telefono
 
+- **Passo 10 – qualità e README (28.11.2026):**
+  - Android: i campi in basso non restano più coperti dalla tastiera (`behavior="padding"`), da
+    ricontrollare su un telefono Android
+  - Pagine "non trovata" e di errore tradotte al posto di quelle inglesi di Expo
+    (`app/+not-found.tsx`, `CrashScreen`); sul web la pagina dichiara la lingua giusta
+  - `npm run check:i18n` ora fallisce anche se c'è testo fisso in una schermata
+  - Testo segnaposto della ricerca clienti accorciato (veniva tagliato)
+  - `README.md` scritto e provato da una cartella vuota (installazione, controlli, web, telefono)
+  - Tutte le schermate controllate in de e it a 320×568 e 1280×800: niente che esce dallo schermo,
+    nessun testo nell'altra lingua
+
+## Definizione di "fatto" della Fase 1 – stato
+
+| # | Punto | Stato |
+| --- | --- | --- |
+| 1 | Registrazione e onboarding in meno di 2 minuti, arrivo come `owner` | ok nel browser (test automatico: non misura il tempo di una persona) |
+| 2 | Clienti (crea, modifica, cerca, elimina) e lavori in home e calendario | ok |
+| 3 | Test RLS con due aziende, anche via API | ok (63 controlli locali, 21 via API) |
+| 4 | Nessuna membership scritta dal client; owner solo con `create_company` | ok |
+| 5 | Nessun testo fisso, de/it con le stesse chiavi, tutta l'interfaccia cambia | ok |
+| 6 | Expo Go e web; schermate usabili su telefono piccolo e desktop | web ok; Expo Go provato dal titolare durante i passi, **le ultime modifiche sono da riprovare** |
+| 7 | Una persona nuova avvia il progetto seguendo il `README.md` | provato da cartella vuota; **non** con un progetto Supabase nuovo né da un'altra persona |
+
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Fase 1, passo 10 (ultimo): passata di qualità (stati vuoti e di caricamento, errori, schermi piccoli
-e desktop) + `README.md`. Poi verificare uno per uno i punti della "Definizione di fatto".
-Non è un punto critico (Sonnet).
+Chiudere la Fase 1:
+1. Prova finale sul telefono (Expo Go): impostazioni, tastiera nei moduli, mappe.
+2. Mettere l'icona di Cleyra in `assets/` al posto di quelle provvisorie di Expo (serve il logo).
+3. Nelle impostazioni completare NPA e località dell'azienda.
+4. Far provare l'app a Mergim e raccogliere cosa non è chiaro, prima di iniziare la Fase 1.5.
 
 ## Da ricordare nei prossimi passi
-- Passo 10: da completare a mano nelle impostazioni NPA e località dell'azienda del titolare.
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
   già "controlla la tua email"; il link di conferma però porta al "Site URL" di Supabase, da configurare.
-- Passo 10: scrivere il `README.md`; sostituire le icone provvisorie di Expo in `assets/`.
+- Fase 1.5 (dipendenti, inviti, RLS del dipendente) è un **punto critico**: usare Opus.
+- I test end-to-end nel browser usati durante lo sviluppo non sono nel progetto.
 
 ## Idee per dopo
 - **Ragione sociale** dell'azienda (es. "Mirdita Reinigung GmbH") oltre al nome normale ("Mirdita"):

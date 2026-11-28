@@ -80,7 +80,7 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] Azione ben visibile "+ Nuovo lavoro"
 
 **Funzioni del titolare**
-- [x] **Calendario:** vista del mese con tutti i giorni (un puntino segna i giorni con lavori) e sotto i lavori del giorno scelto, con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro, che parte dal giorno scelto. (Cambiato il 28.11.2026: la vista mese + giorno sostituisce le viste giorno e settimana.)
+- [x] **Calendario:** vista del mese con tutti i giorni (un cerchio grigio segna i giorni con lavori) e sotto i lavori del giorno scelto, con nome cliente e ora. Toccando un lavoro si apre. C'è un pulsante per aggiungere un lavoro, che parte dal giorno scelto. (Cambiato il 28.11.2026: la vista mese + giorno sostituisce le viste giorno e settimana.)
 - [x] **Clienti:** lista con ricerca, creazione, modifica ed eliminazione (con conferma)
 - [x] **Lavori:** creazione e modifica con cliente (picker), titolo, data, ora di inizio, durata e note. Il dettaglio mostra l'indirizzo, che si apre nelle mappe. Eliminazione con conferma (aggiunta il 28.11.2026, serve anche per poter eliminare un cliente).
 - [x] **Impostazioni:** nome e indirizzo dell'azienda, nome del titolare, lingua, logout
@@ -90,10 +90,10 @@ supabase/migrations/    file SQL delle migrazioni (schema + RLS + funzioni)
 - [x] Su web desktop il drawer resta aperto come sidebar
 
 **Qualità**
-- [ ] Stati di caricamento e stati vuoti in ogni schermata
-- [ ] Messaggi di errore chiari e tradotti
-- [ ] Funziona bene su un telefono piccolo e su web desktop
-- [ ] `README.md`: setup di Supabase (variabili d'ambiente, come eseguire la migrazione), come avviare l'app su telefono (Expo Go) e su web
+- [x] Stati di caricamento e stati vuoti in ogni schermata
+- [x] Messaggi di errore chiari e tradotti
+- [x] Funziona bene su un telefono piccolo e su web desktop
+- [x] `README.md`: setup di Supabase (variabili d'ambiente, come eseguire la migrazione), come avviare l'app su telefono (Expo Go) e su web
 
 ## Definizione di "fatto" (Fase 1)
 

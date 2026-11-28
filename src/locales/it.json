@@ -144,7 +144,7 @@
     "newTitle": "Nuovo cliente",
     "editTitle": "Modifica cliente",
     "search": "Cerca clienti",
-    "searchPlaceholder": "Nome, azienda, indirizzo o telefono",
+    "searchPlaceholder": "Nome, indirizzo, telefono",
     "emptyTitle": "Ancora nessun cliente",
     "emptyText": "Aggiungi il tuo primo cliente per pianificare i lavori.",
     "noResults": "Nessun risultato per «{{query}}».",
@@ -184,7 +184,10 @@
     "signupDisabled": "Al momento non è possibile registrarsi.",
     "network": "Nessuna connessione. Controlla internet e riprova.",
     "generic": "Qualcosa è andato storto. Riprova.",
-    "loadFailed": "Non è stato possibile caricare i tuoi dati."
+    "loadFailed": "Non è stato possibile caricare i tuoi dati.",
+    "crashTitle": "Si è verificato un errore",
+    "pageNotFound": "Pagina non trovata",
+    "goHome": "Vai alla home"
   },
   "validation": {
     "required": "Compila questo campo.",

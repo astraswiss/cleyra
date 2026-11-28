@@ -19,6 +19,11 @@ export function getDeviceLanguage(): Language {
   return codes.find(isLanguage) ?? defaultLanguage;
 }
 
+// On web, tell the browser which language the page is in (screen readers, "translate this page?").
+i18n.on('languageChanged', (language) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = language;
+});
+
 i18n.use(initReactI18next).init({
   resources: {
     de: { translation: de },

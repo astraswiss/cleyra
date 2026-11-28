@@ -144,7 +144,7 @@
     "newTitle": "Neuer Kunde",
     "editTitle": "Kunde bearbeiten",
     "search": "Kunden suchen",
-    "searchPlaceholder": "Name, Firma, Adresse oder Telefon",
+    "searchPlaceholder": "Name, Adresse, Telefon",
     "emptyTitle": "Noch keine Kunden",
     "emptyText": "Fügen Sie Ihren ersten Kunden hinzu, um Einsätze zu planen.",
     "noResults": "Keine Treffer für «{{query}}».",
@@ -184,7 +184,10 @@
     "signupDisabled": "Registrierungen sind zurzeit nicht möglich.",
     "network": "Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es erneut.",
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    "loadFailed": "Ihre Daten konnten nicht geladen werden."
+    "loadFailed": "Ihre Daten konnten nicht geladen werden.",
+    "crashTitle": "Ein Fehler ist aufgetreten",
+    "pageNotFound": "Seite nicht gefunden",
+    "goHome": "Zur Startseite"
   },
   "validation": {
     "required": "Bitte füllen Sie dieses Feld aus.",
