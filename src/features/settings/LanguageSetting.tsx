@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components/AppText';
 import { FormError } from '@/components/FormError';
 import { LanguagePicker } from '@/components/LanguagePicker';
+import { Section } from '@/components/Section';
 import { useAuth, useSignedIn } from '@/features/auth/AuthProvider';
 import { updateProfile } from '@/features/profile/api';
 import { defaultLanguage, isLanguage, setLanguage, type Language } from '@/lib/i18n';
@@ -34,12 +34,9 @@ export function LanguageSetting() {
   );
 
   return (
-    <>
-      <AppText variant="heading" accessibilityRole="header">
-        {t('settings.language')}
-      </AppText>
+    <Section title={t('settings.language')}>
       <LanguagePicker value={current} onChange={(language) => change.run(language)} />
       <FormError messageKey={change.error} />
-    </>
+    </Section>
   );
 }

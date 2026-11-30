@@ -3,7 +3,7 @@ import { Modal, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, shadow, spacing } from '@/theme';
 
 type ConfirmDialogProps = {
   visible: boolean;
@@ -24,11 +24,19 @@ export function ConfirmDialog({ visible, title, text, confirmLabel, busy, onConf
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
       <View style={styles.backdrop}>
         <View style={styles.dialog} accessibilityViewIsModal>
-          <AppText variant="heading">{title}</AppText>
-          <AppText muted>{text}</AppText>
+          <AppText accessibilityRole="header" style={styles.title}>
+            {title}
+          </AppText>
+          <AppText variant="caption" muted>
+            {text}
+          </AppText>
           <View style={styles.actions}>
-            <Button label={confirmLabel} variant="danger" onPress={onConfirm} busy={busy} />
-            <Button label={t('common.cancel')} variant="secondary" onPress={onCancel} disabled={busy} />
+            <View style={styles.action}>
+              <Button label={t('common.cancel')} variant="soft" onPress={onCancel} disabled={busy} />
+            </View>
+            <View style={styles.action}>
+              <Button label={confirmLabel} variant="softDanger" onPress={onConfirm} busy={busy} />
+            </View>
           </View>
         </View>
       </View>
@@ -46,11 +54,14 @@ const styles = StyleSheet.create({
   },
   dialog: {
     width: '100%',
-    maxWidth: 400,
+    maxWidth: 360,
     gap: spacing.sm,
-    padding: spacing.lg,
-    borderRadius: radius.md,
-    backgroundColor: colors.background,
+    padding: spacing.md,
+    borderRadius: radius.xl,
+    backgroundColor: colors.surface,
+    boxShadow: shadow.floating,
   },
-  actions: { gap: spacing.sm, marginTop: spacing.md },
+  title: { fontWeight: '600', paddingHorizontal: spacing.xs, paddingTop: spacing.xs },
+  actions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
+  action: { flex: 1 },
 });

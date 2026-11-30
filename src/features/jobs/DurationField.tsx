@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { Chips } from '@/components/Chips';
 import { TextField } from '@/components/TextField';
@@ -11,7 +12,7 @@ export function DurationField({ value, onChange }: { value: string; onChange: (t
   const { t } = useTranslation();
 
   return (
-    <>
+    <View>
       <TextField
         label={t('jobs.duration')}
         placeholder={t('jobs.durationPlaceholder')}
@@ -28,6 +29,6 @@ export function DurationField({ value, onChange }: { value: string; onChange: (t
         selected={parseDuration(value) ?? null}
         onSelect={(minutes) => onChange(durationToText(minutes))}
       />
-    </>
+    </View>
   );
 }

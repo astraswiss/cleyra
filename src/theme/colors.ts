@@ -5,6 +5,7 @@ export const colors = {
   // The same colour, see-through: fades under the fixed bars.
   backgroundVeil: 'rgba(249, 249, 247, 0.97)',
   backgroundClear: 'rgba(249, 249, 247, 0)',
+  scrim: 'rgba(249, 249, 247, 0.65)', // over the screen next to the open side menu
   surface: '#FFFFFF', // cards, groups, fields, floating buttons
   surfaceMuted: '#F1F0EC', // side menu, pressed states, small hints
   surfaceActive: '#E8E6E1', // current item in the side menu, days with jobs

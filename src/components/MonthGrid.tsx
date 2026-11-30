@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Icon } from '@/components/Icon';
 import { addMonths, formatDate, monthKeys, monthWeeks, weekdayKeys, zurichDate } from '@/lib/dates';
 import { colors, radius, spacing } from '@/theme';
 
@@ -21,23 +22,23 @@ export function MonthGrid({ month, onMonthChange, selected, onSelect, marked }: 
   const today = zurichDate();
   const monthName = t(`calendar.months.${monthKeys[Number(month.slice(5, 7)) - 1]}`);
 
-  const arrow = (symbol: string, label: string, step: number) => (
+  const arrow = (icon: 'chevron-left' | 'chevron-right', label: string, step: number) => (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => onMonthChange(addMonths(month, step))}
       style={styles.arrow}
     >
-      <AppText variant="heading">{symbol}</AppText>
+      <Icon name={icon} />
     </Pressable>
   );
 
   return (
-    <View>
+    <View style={styles.box}>
       <View style={styles.header}>
-        {arrow('‹', t('calendar.previousMonth'), -1)}
+        {arrow('chevron-left', t('calendar.previousMonth'), -1)}
         <AppText style={styles.month}>{`${monthName} ${month.slice(0, 4)}`}</AppText>
-        {arrow('›', t('calendar.nextMonth'), 1)}
+        {arrow('chevron-right', t('calendar.nextMonth'), 1)}
       </View>
       <View style={styles.week}>
         {weekdayKeys.map((day) => (
@@ -84,6 +85,13 @@ export function MonthGrid({ month, onMonthChange, selected, onSelect, marked }: 
 }
 
 const styles = StyleSheet.create({
+  box: {
+    padding: spacing.xs,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   arrow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   month: { fontWeight: '600' },
@@ -91,8 +99,8 @@ const styles = StyleSheet.create({
   weekday: { flex: 1, textAlign: 'center' },
   day: { flex: 1, height: 44, alignItems: 'center', justifyContent: 'center' },
   circle: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.pill,

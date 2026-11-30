@@ -6,8 +6,11 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
+import { Icon } from '@/components/Icon';
+import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
 import { StepProgress } from '@/components/StepProgress';
+import { TopBar } from '@/components/TopBar';
 import type { MessageKey } from '@/lib/errors';
 import { spacing } from '@/theme';
 
@@ -27,14 +30,14 @@ type OnboardingStepProps = {
 // Shared layout of the onboarding questions: progress, one question, "Next" at the bottom.
 export function OnboardingStep({ step, title, subtitle, children, nextLabel, onNext, busy, error }: OnboardingStepProps) {
   const { t } = useTranslation();
+  const back = (
+    <RoundButton label={t('common.back')} onPress={() => router.back()} disabled={busy}>
+      <Icon name="chevron-left" size={24} />
+    </RoundButton>
+  );
 
   return (
-    <Screen>
-      {router.canGoBack() ? (
-        <View style={styles.back}>
-          <Button label={t('common.back')} variant="text" onPress={() => router.back()} disabled={busy} />
-        </View>
-      ) : null}
+    <Screen header={router.canGoBack() ? <TopBar left={back} /> : undefined}>
       <StepProgress current={step} total={onboardingSteps} />
       <View style={styles.question}>
         <AppText variant="title">{title}</AppText>
@@ -50,7 +53,6 @@ export function OnboardingStep({ step, title, subtitle, children, nextLabel, onN
 }
 
 const styles = StyleSheet.create({
-  back: { alignSelf: 'flex-start', marginLeft: -spacing.sm },
   question: { gap: spacing.sm, marginTop: spacing.md },
   footer: { marginTop: 'auto', paddingTop: spacing.lg, gap: spacing.sm },
 });

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Icon, type IconName } from '@/components/Icon';
+import { useInGroup } from '@/components/ListGroup';
 import { colors, radius, spacing } from '@/theme';
 
 type ListRowProps = {
@@ -14,12 +15,14 @@ type ListRowProps = {
 
 // Flat tappable row of a list: title and optional second line.
 export function ListRow({ title, subtitle, icon, onPress }: ListRowProps) {
+  const grouped = useInGroup();
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={[title, subtitle].filter(Boolean).join(', ')}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.row, grouped && styles.grouped, pressed && styles.pressed]}
     >
       {icon ? <Icon name={icon} size={20} color={colors.textMuted} /> : null}
       <View style={styles.texts}>
@@ -45,6 +48,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: radius.sm,
   },
+  grouped: { paddingHorizontal: spacing.md, borderRadius: 0 },
   pressed: { backgroundColor: colors.surfaceMuted },
   texts: { flex: 1 },
 });

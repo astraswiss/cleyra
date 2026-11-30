@@ -4,7 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/AppText';
 import { DetailRow } from '@/components/DetailRow';
 import { FormError } from '@/components/FormError';
+import { GroupNote } from '@/components/GroupNote';
+import { ListGroup } from '@/components/ListGroup';
 import { ListRow } from '@/components/ListRow';
+import { Section } from '@/components/Section';
 import { contactLine } from '@/features/clients/draft';
 import type { Job } from '@/features/jobs/api';
 import { formatAddress } from '@/lib/address';
@@ -39,22 +42,29 @@ export function JobDetails({ job }: { job: Job }) {
     <>
       <AppText variant="heading">{job.client.display_name}</AppText>
       {contact ? <AppText muted>{contact}</AppText> : null}
-      {address ? (
-        <ListRow title={address} subtitle={t('jobs.openMaps')} onPress={() => maps.run()} />
-      ) : (
-        <AppText muted>{t('jobs.noAddress')}</AppText>
-      )}
+      <ListGroup>
+        {address ? (
+          <ListRow icon="map-pin" title={address} subtitle={t('jobs.openMaps')} onPress={() => maps.run()} />
+        ) : null}
+        <DetailRow
+          icon="calendar"
+          label={t('jobs.date')}
+          value={`${t(`calendar.weekdays.${weekdayKey(job.date)}`)}, ${formatDate(job.date)}`}
+        />
+        <DetailRow
+          icon="clock"
+          label={t('jobs.time')}
+          value={job.start_time ? formatTime(job.start_time) : t('jobs.noTime')}
+        />
+        <DetailRow icon="watch" label={t('jobs.durationLabel')} value={durationText} />
+      </ListGroup>
+      {address ? null : <AppText muted>{t('jobs.noAddress')}</AppText>}
       <FormError messageKey={maps.error} />
-      <DetailRow
-        label={t('jobs.date')}
-        value={`${t(`calendar.weekdays.${weekdayKey(job.date)}`)}, ${formatDate(job.date)}`}
-      />
-      <DetailRow
-        label={t('jobs.time')}
-        value={job.start_time ? formatTime(job.start_time) : t('jobs.noTime')}
-      />
-      <DetailRow label={t('jobs.durationLabel')} value={durationText} />
-      {job.notes ? <DetailRow label={t('jobs.notes')} value={job.notes} /> : null}
+      {job.notes ? (
+        <Section title={t('jobs.notes')}>
+          <GroupNote text={job.notes} />
+        </Section>
+      ) : null}
     </>
   );
 }

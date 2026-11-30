@@ -1,16 +1,17 @@
 import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { Icon } from '@/components/Icon';
+import { Icon, type IconName } from '@/components/Icon';
 import { colors, controlSize, radius, shadow, spacing } from '@/theme';
 
 type FloatingActionProps = {
   label: string;
   onPress: () => void;
+  icon?: IconName;
 };
 
-// The main "add" action of a screen: dark pill floating at the bottom right. One per screen.
-export function FloatingAction({ label, onPress }: FloatingActionProps) {
+// The main action of a screen (add, edit): dark pill floating at the bottom right. One per screen.
+export function FloatingAction({ label, onPress, icon = 'plus' }: FloatingActionProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -18,7 +19,7 @@ export function FloatingAction({ label, onPress }: FloatingActionProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
     >
-      <Icon name="plus" size={20} color={colors.onAccent} />
+      <Icon name={icon} size={20} color={colors.onAccent} />
       <AppText style={styles.label} numberOfLines={1}>
         {label}
       </AppText>

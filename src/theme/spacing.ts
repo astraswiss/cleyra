@@ -7,11 +7,12 @@ export const spacing = {
   xxl: 48,
 } as const;
 
-// Soft corners: sm rows, md fields, lg cards and groups, pill buttons.
+// Soft corners: sm rows, md fields, lg cards and groups, xl panels, pill buttons.
 export const radius = {
   sm: 10,
   md: 14,
   lg: 22,
+  xl: 28, // panels and dialogs
   pill: 999,
 } as const;
 

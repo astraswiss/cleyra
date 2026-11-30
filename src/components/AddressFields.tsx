@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { Divider } from '@/components/ListGroup';
 import { TextField } from '@/components/TextField';
-import { spacing } from '@/theme';
+import { colors } from '@/theme';
 
 type AddressValue = { street: string; postal_code: string; city: string };
 
@@ -11,12 +12,12 @@ type AddressFieldsProps = {
   onChange: (changes: Partial<AddressValue>) => void;
 };
 
-// Street on one line, postal code and city side by side.
+// Street on one line, postal code and city side by side. Goes inside a ListGroup.
 export function AddressFields({ value, onChange }: AddressFieldsProps) {
   const { t } = useTranslation();
 
   return (
-    <>
+    <View>
       <TextField
         label={t('address.street')}
         value={value.street}
@@ -25,6 +26,7 @@ export function AddressFields({ value, onChange }: AddressFieldsProps) {
         textContentType="streetAddressLine1"
         maxLength={500}
       />
+      <Divider />
       <View style={styles.row}>
         <View style={styles.postalCode}>
           <TextField
@@ -47,12 +49,12 @@ export function AddressFields({ value, onChange }: AddressFieldsProps) {
           />
         </View>
       </View>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: spacing.sm },
-  postalCode: { width: 100 },
+  row: { flexDirection: 'row' },
+  postalCode: { width: 108, borderRightWidth: 1, borderRightColor: colors.border },
   city: { flex: 1 },
 });

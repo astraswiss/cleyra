@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
@@ -16,7 +15,6 @@ import { LanguageSetting } from '@/features/settings/LanguageSetting';
 import { SettingsForm } from '@/features/settings/SettingsForm';
 import { useAsyncAction } from '@/lib/useAsyncAction';
 import { useFocusQuery } from '@/lib/useFocusQuery';
-import { colors, spacing } from '@/theme';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
@@ -37,23 +35,9 @@ export default function SettingsScreen() {
       {!data && loading ? <LoadingView /> : null}
       {/* The form keeps what the user typed when the data reloads in the background. */}
       {data ? <SettingsForm companyId={companyId} initial={toDraft(data, profile?.full_name ?? null)} /> : null}
-      <View style={styles.section}>
-        <LanguageSetting />
-      </View>
-      <View style={styles.section}>
-        <FormError messageKey={logout.error} />
-        <Button label={t('auth.logout')} variant="secondary" onPress={logout.run} busy={logout.busy} />
-      </View>
+      <LanguageSetting />
+      <FormError messageKey={logout.error} />
+      <Button label={t('auth.logout')} variant="danger" onPress={logout.run} busy={logout.busy} />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  section: {
-    gap: spacing.sm,
-    marginTop: spacing.sm,
-    paddingTop: spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-});

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AddressFields } from '@/components/AddressFields';
 import { AppText } from '@/components/AppText';
+import { ListGroup } from '@/components/ListGroup';
 import { TextField } from '@/components/TextField';
 import { useOnboardingDraft } from '@/features/onboarding/OnboardingDraft';
 import { OnboardingStep } from '@/features/onboarding/OnboardingStep';
@@ -25,19 +26,23 @@ export default function CompanyStep() {
 
   return (
     <OnboardingStep step={2} title={t('onboarding.companyTitle')} onNext={next} error={error}>
-      <TextField
-        label={t('onboarding.companyName')}
-        value={draft.companyName}
-        onChangeText={(companyName) => update({ companyName })}
-        autoComplete="organization"
-        textContentType="organizationName"
-        maxLength={200}
-        returnKeyType="next"
-      />
+      <ListGroup>
+        <TextField
+          label={t('onboarding.companyName')}
+          value={draft.companyName}
+          onChangeText={(companyName) => update({ companyName })}
+          autoComplete="organization"
+          textContentType="organizationName"
+          maxLength={200}
+          returnKeyType="next"
+        />
+      </ListGroup>
       <AppText variant="caption" muted>
         {t('onboarding.companyAddressHint')}
       </AppText>
-      <AddressFields value={draft} onChange={update} />
+      <ListGroup>
+        <AddressFields value={draft} onChange={update} />
+      </ListGroup>
     </OnboardingStep>
   );
 }

@@ -45,11 +45,17 @@ le illustrazioni, i font o l'arancione. Testo grande e leggibile, spazi generosi
   Si usano solo `Screen` e `TopBar`.
 - **In alto:** `RoundButton` (menu o indietro) a sinistra, titolo piccolo al centro, al massimo
   un'azione a destra.
-- **In basso:** l'azione "aggiungi" è una sola per schermata, `FloatingAction` (pillola scura a
-  destra). La ricerca è un bottone tondo a sinistra che apre `SearchBar` sopra la tastiera, con la X.
+- **In basso:** l'azione principale (aggiungi, modifica) è una sola per schermata, `FloatingAction`
+  (pillola scura a destra). La ricerca è un bottone tondo a sinistra che apre `SearchBar` sopra la tastiera, con la X.
 - **Liste lunghe:** righe piatte (`ListRow` con icona), senza riquadro.
 - **Gruppi brevi** (un giorno, impostazioni, una scelta): riquadro bianco arrotondato (`ListGroup`)
-  con linee sottili, sotto un'etichetta piccola grigia (`Section`).
+  con linee sottili, sotto un'etichetta piccola grigia (`Section`). Un testo da solo: `GroupNote`.
+- **Moduli:** i campi che vanno insieme stanno in un `ListGroup` (etichetta piccola sopra il valore,
+  riga grigia quando si scrive). "Salva" ed "Elimina" restano in fondo al modulo.
+- **Finestre:** per scegliere qualcosa `Sheet` (pannello dal basso con la X; al centro sul computer);
+  per confermare `ConfirmDialog` (due bottoni grigi affiancati, "Elimina" in rosso).
+- **Menu laterale:** voci con icona; sul telefono ha "Nuovo lavoro" in basso e si apre scorrendo
+  verso destra da qualsiasi punto delle schermate principali.
 - **Bottoni:** a pillola; principale nero, secondario bianco con bordo.
 - **Stati vuoti:** `EmptyState` (centrato, titolo grande, testo grigio).
 

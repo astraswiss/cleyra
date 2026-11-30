@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { controlSize, spacing } from '@/theme';
 
 type TopBarProps = {
-  title: string;
+  title?: string;
   left?: ReactNode;
   right?: ReactNode;
   /** Room kept on both sides, so the title stays centred: wider next to a text button. */

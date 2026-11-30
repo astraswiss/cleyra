@@ -16,11 +16,13 @@ type JobScreenProps = {
   /** Shown in the top bar. */
   title: string;
   children: (job: Job) => ReactNode;
+  /** Floats at the bottom once the job is loaded. */
+  action?: ReactNode;
 };
 
 // Shared frame of the job detail and edit screens: loads the job and handles
 // loading, errors and "not found".
-export function JobScreen({ id, title, children }: JobScreenProps) {
+export function JobScreen({ id, title, children, action }: JobScreenProps) {
   const { t } = useTranslation();
   // Wrapped in an object to tell "not found" (job: null) apart from "not loaded yet".
   const load = useCallback(async () => ({ job: await fetchJob(id) }), [id]);
@@ -28,7 +30,7 @@ export function JobScreen({ id, title, children }: JobScreenProps) {
   const job = data?.job ?? null;
 
   return (
-    <Screen header={<TopBar title={title} left={<BackButton />} />}>
+    <Screen header={<TopBar title={title} left={<BackButton />} />} footer={job ? action : undefined}>
       {!data && loading ? <LoadingView /> : null}
       {error ? (
         <>

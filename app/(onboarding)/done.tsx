@@ -20,8 +20,8 @@ export default function DoneScreen() {
   return (
     <Screen>
       <View style={styles.center}>
-        <AppText variant="title">{t('onboarding.doneTitle')}</AppText>
-        <AppText muted>{t('onboarding.doneText', { company: draft.companyName.trim() })}</AppText>
+        <AppText variant="title" style={styles.text}>{t('onboarding.doneTitle')}</AppText>
+        <AppText muted style={styles.text}>{t('onboarding.doneText', { company: draft.companyName.trim() })}</AppText>
       </View>
       <FormError messageKey={goHome.error} />
       <Button label={t('onboarding.goHome')} onPress={goHome.run} busy={goHome.busy} />
@@ -31,4 +31,5 @@ export default function DoneScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', gap: spacing.sm },
+  text: { textAlign: 'center' },
 });

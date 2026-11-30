@@ -1,24 +1,26 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FloatingAction } from '@/components/FloatingAction';
 import { FormError } from '@/components/FormError';
+import { GroupNote } from '@/components/GroupNote';
 import { LoadingView } from '@/components/LoadingView';
 import { MenuButton } from '@/components/MenuButton';
 import { MonthGrid } from '@/components/MonthGrid';
 import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
+import { Section } from '@/components/Section';
 import { TopBar } from '@/components/TopBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { useCalendar } from '@/features/calendar/useCalendar';
 import { JobList } from '@/features/jobs/JobList';
 import { formatDate, weekdayKey } from '@/lib/dates';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
-// Month calendar: days with jobs have a dot; the jobs of the chosen day are listed below.
+// Month calendar: days with jobs have a grey circle; the jobs of the chosen day are listed below.
 export default function CalendarScreen() {
   const { t } = useTranslation();
   const { date, setDate, month, showMonth, today, marked, jobs, error, loading, reload } =
@@ -55,10 +57,7 @@ export default function CalendarScreen() {
         onSelect={setDate}
         marked={marked}
       />
-      <View style={styles.day}>
-        <AppText variant="heading" accessibilityRole="header">
-          {`${t(`calendar.weekdays.${weekdayKey(date)}`)}, ${formatDate(date)}`}
-        </AppText>
+      <Section title={`${t(`calendar.weekdays.${weekdayKey(date)}`)}, ${formatDate(date)}`}>
         {error ? (
           <>
             <FormError messageKey={error} />
@@ -66,19 +65,13 @@ export default function CalendarScreen() {
           </>
         ) : null}
         {!jobs && loading ? <LoadingView /> : null}
-        {dayJobs?.length === 0 ? <AppText muted>{t('calendar.noJobsDay')}</AppText> : null}
+        {dayJobs?.length === 0 ? <GroupNote muted text={t('calendar.noJobsDay')} /> : null}
         {dayJobs ? <JobList jobs={dayJobs} /> : null}
-      </View>
+      </Section>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   today: { fontWeight: '600', paddingHorizontal: spacing.sm },
-  day: {
-    gap: spacing.sm,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
 });

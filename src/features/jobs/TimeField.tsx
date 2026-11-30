@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { Chips } from '@/components/Chips';
 import { TextField } from '@/components/TextField';
@@ -12,7 +12,7 @@ export function TimeField({ value, onChange }: { value: string; onChange: (text:
   const { t } = useTranslation();
 
   return (
-    <>
+    <View>
       <TextField
         label={t('jobs.startTime')}
         placeholder={t('jobs.timePlaceholder')}
@@ -28,6 +28,6 @@ export function TimeField({ value, onChange }: { value: string; onChange: (text:
         selected={parseTime(value) ?? null}
         onSelect={onChange}
       />
-    </>
+    </View>
   );
 }

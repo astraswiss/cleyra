@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
 import { ListRow } from '@/components/ListRow';
 import { LoadingView } from '@/components/LoadingView';
-import { TextField } from '@/components/TextField';
+import { SearchBar } from '@/components/SearchBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { fetchClients, type Client } from '@/features/clients/api';
 import { contactLine } from '@/features/clients/draft';
@@ -38,15 +38,14 @@ export function ClientOptions({ onSelect }: { onSelect: (client: Client) => void
 
   return (
     <>
-      <TextField
-        label={t('clients.search')}
-        hideLabel
-        placeholder={t('clients.searchPlaceholder')}
-        value={query}
-        onChangeText={setQuery}
-        autoCorrect={false}
-        inputMode="search"
-      />
+      <View style={styles.search}>
+        <SearchBar
+          label={t('clients.search')}
+          placeholder={t('clients.searchPlaceholder')}
+          value={query}
+          onChangeText={setQuery}
+        />
+      </View>
       <FlatList
         style={styles.list}
         contentContainerStyle={styles.content}
@@ -55,6 +54,7 @@ export function ClientOptions({ onSelect }: { onSelect: (client: Client) => void
         keyExtractor={(client) => client.id}
         renderItem={({ item }) => (
           <ListRow
+            icon={item.company_name ? 'briefcase' : 'user'}
             title={item.display_name}
             subtitle={[contactLine(item), formatAddress(item)].filter(Boolean).join(' · ')}
             onPress={() => onSelect(item)}
@@ -67,6 +67,7 @@ export function ClientOptions({ onSelect }: { onSelect: (client: Client) => void
 }
 
 const styles = StyleSheet.create({
+  search: { flexDirection: 'row' },
   list: { flexGrow: 0, flexShrink: 1 },
-  content: { gap: spacing.sm },
+  content: { gap: spacing.xs },
 });

@@ -5,7 +5,8 @@ import { colors, radius, spacing, typography } from '@/theme';
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'text' | 'danger';
+  /** soft / softDanger: grey buttons inside a dialog. */
+  variant?: 'primary' | 'secondary' | 'text' | 'danger' | 'soft' | 'softDanger';
   busy?: boolean;
   disabled?: boolean;
   /** Only as wide as its text, instead of the whole line. */
@@ -15,7 +16,11 @@ type ButtonProps = {
 export function Button({ label, onPress, variant = 'primary', busy = false, disabled = false, inline = false }: ButtonProps) {
   const inactive = disabled || busy;
   const textColor =
-    variant === 'primary' ? colors.onAccent : variant === 'danger' ? colors.danger : colors.text;
+    variant === 'primary'
+      ? colors.onAccent
+      : variant === 'danger' || variant === 'softDanger'
+        ? colors.danger
+        : colors.text;
 
   return (
     <Pressable
@@ -29,7 +34,9 @@ export function Button({ label, onPress, variant = 'primary', busy = false, disa
         styles[variant],
         inline && styles.inline,
         inactive && styles.inactive,
-        pressed && (variant === 'primary' ? styles.pressedPrimary : styles.pressedLight),
+        pressed && (variant === 'text' || variant === 'secondary' || variant === 'danger'
+          ? styles.pressedLight
+          : styles.pressedStrong),
       ]}
     >
       {busy ? (
@@ -55,9 +62,11 @@ const styles = StyleSheet.create({
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   text: { minHeight: 40, paddingHorizontal: spacing.sm },
   danger: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  soft: { backgroundColor: colors.surfaceMuted, paddingHorizontal: spacing.sm },
+  softDanger: { backgroundColor: colors.surfaceMuted, paddingHorizontal: spacing.sm },
   inline: { alignSelf: 'flex-start' },
   inactive: { opacity: 0.4 },
-  pressedPrimary: { opacity: 0.85 },
+  pressedStrong: { opacity: 0.75 },
   pressedLight: { backgroundColor: colors.surfaceMuted },
   label: { ...typography.body, fontWeight: '600' },
   textLabel: { textDecorationLine: 'underline' },

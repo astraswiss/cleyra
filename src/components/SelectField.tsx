@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, radius, spacing } from '@/theme';
+import { Icon } from '@/components/Icon';
+import { colors, spacing } from '@/theme';
 
 type SelectFieldProps = {
   label: string;
@@ -10,42 +11,36 @@ type SelectFieldProps = {
   onPress: () => void;
 };
 
-// Looks like a text field, but opens a picker.
+// A row of a ListGroup that looks like a field but opens a picker.
 export function SelectField({ label, value, placeholder, onPress }: SelectFieldProps) {
   return (
-    <View style={styles.field}>
-      <AppText variant="caption" style={styles.label}>
-        {label}
-      </AppText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${label}: ${value ?? placeholder ?? ''}`}
-        onPress={onPress}
-        style={({ pressed }) => [styles.input, pressed && styles.pressed]}
-      >
-        <AppText muted={!value} numberOfLines={1} style={styles.value}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${value ?? placeholder ?? ''}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      <View style={styles.texts}>
+        <AppText variant="caption" muted>
+          {label}
+        </AppText>
+        <AppText muted={!value} numberOfLines={1}>
           {value ?? placeholder}
         </AppText>
-        <AppText muted>›</AppText>
-      </Pressable>
-    </View>
+      </View>
+      <Icon name="chevron-right" size={20} color={colors.textMuted} />
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { gap: spacing.xs },
-  label: { fontWeight: '600' },
-  input: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    height: 52,
     paddingHorizontal: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
+    paddingVertical: spacing.sm + spacing.xs,
   },
   pressed: { backgroundColor: colors.surfaceMuted },
-  value: { flex: 1 },
+  texts: { flex: 1 },
 });

@@ -5,6 +5,8 @@ import { AddressFields } from '@/components/AddressFields';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
+import { ListGroup } from '@/components/ListGroup';
+import { Section } from '@/components/Section';
 import { TextField } from '@/components/TextField';
 import { useAuth, useSignedIn } from '@/features/auth/AuthProvider';
 import { updateCompany } from '@/features/company/api';
@@ -44,27 +46,29 @@ export function SettingsForm({ companyId, initial }: SettingsFormProps) {
 
   return (
     <>
-      <AppText variant="heading" accessibilityRole="header">
-        {t('settings.company')}
-      </AppText>
-      <TextField
-        label={t('onboarding.companyName')}
-        value={draft.name}
-        onChangeText={(name) => update({ name })}
-        maxLength={200}
-      />
-      <AddressFields value={draft} onChange={update} />
-      <AppText variant="heading" accessibilityRole="header">
-        {t('settings.profile')}
-      </AppText>
-      <TextField
-        label={t('onboarding.nameLabel')}
-        value={draft.fullName}
-        onChangeText={(fullName) => update({ fullName })}
-        autoComplete="name"
-        autoCapitalize="words"
-        maxLength={200}
-      />
+      <Section title={t('settings.company')}>
+        <ListGroup>
+          <TextField
+            label={t('onboarding.companyName')}
+            value={draft.name}
+            onChangeText={(name) => update({ name })}
+            maxLength={200}
+          />
+          <AddressFields value={draft} onChange={update} />
+        </ListGroup>
+      </Section>
+      <Section title={t('settings.profile')}>
+        <ListGroup>
+          <TextField
+            label={t('onboarding.nameLabel')}
+            value={draft.fullName}
+            onChangeText={(fullName) => update({ fullName })}
+            autoComplete="name"
+            autoCapitalize="words"
+            maxLength={200}
+          />
+        </ListGroup>
+      </Section>
       <FormError messageKey={save.error} />
       {saved ? (
         <AppText accessibilityRole="alert" variant="caption" muted>

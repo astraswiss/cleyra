@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
+import { ListGroup } from '@/components/ListGroup';
 import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
 import { useAsyncAction } from '@/lib/useAsyncAction';
@@ -39,28 +40,30 @@ export function AuthForm({ mode, title, submitLabel, onSubmit, notice, switchTex
         <AppText muted>{t('app.tagline')}</AppText>
       </View>
       {notice ? <AppText style={styles.notice}>{notice}</AppText> : null}
-      <TextField
-        label={t('auth.email')}
-        value={email}
-        onChangeText={setEmail}
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoComplete="email"
-        keyboardType="email-address"
-        textContentType="emailAddress"
-        returnKeyType="next"
-      />
-      <TextField
-        label={t('auth.password')}
-        hint={mode === 'register' ? t('auth.passwordHint') : undefined}
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-        textContentType={mode === 'login' ? 'password' : 'newPassword'}
-        returnKeyType="go"
-        onSubmitEditing={() => submit.run()}
-      />
+      <ListGroup>
+        <TextField
+          label={t('auth.email')}
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="email"
+          keyboardType="email-address"
+          textContentType="emailAddress"
+          returnKeyType="next"
+        />
+        <TextField
+          label={t('auth.password')}
+          hint={mode === 'register' ? t('auth.passwordHint') : undefined}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+          textContentType={mode === 'login' ? 'password' : 'newPassword'}
+          returnKeyType="go"
+          onSubmitEditing={() => submit.run()}
+        />
+      </ListGroup>
       <FormError messageKey={submit.error} />
       <Button label={submitLabel} onPress={() => submit.run()} busy={submit.busy} />
       <View style={styles.switch}>

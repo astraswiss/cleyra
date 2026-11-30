@@ -18,8 +18,8 @@ export default function WelcomeScreen() {
   return (
     <Screen>
       <View style={styles.center}>
-        <AppText variant="title">{t('onboarding.welcomeTitle')}</AppText>
-        <AppText muted>{t('onboarding.welcomeText')}</AppText>
+        <AppText variant="title" style={styles.text}>{t('onboarding.welcomeTitle')}</AppText>
+        <AppText muted style={styles.text}>{t('onboarding.welcomeText')}</AppText>
       </View>
       <View style={styles.actions}>
         {/* "I have an invite code" arrives in Phase 1.5. */}
@@ -33,5 +33,6 @@ export default function WelcomeScreen() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', gap: spacing.sm },
+  text: { textAlign: 'center' },
   actions: { gap: spacing.sm },
 });

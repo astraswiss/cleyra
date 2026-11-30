@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, radius, spacing } from '@/theme';
+import { useInGroup } from '@/components/ListGroup';
+import { colors, controlSize, radius, spacing } from '@/theme';
 
 type ChipsProps<T> = {
   options: { value: T; label: string }[];
@@ -11,8 +12,10 @@ type ChipsProps<T> = {
 
 // Row of small buttons for quick choices.
 export function Chips<T extends string | number>({ options, selected, onSelect }: ChipsProps<T>) {
+  const grouped = useInGroup();
+
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, grouped && styles.inGroup]}>
       {options.map((option) => {
         const active = option.value === selected;
         return (
@@ -37,9 +40,10 @@ export function Chips<T extends string | number>({ options, selected, onSelect }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  inGroup: { paddingHorizontal: spacing.md, paddingBottom: spacing.md },
   chip: {
-    minHeight: 44,
-    minWidth: 52, // five quick choices fit on one line of a small phone
+    minHeight: controlSize.bar,
+    minWidth: 52,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,

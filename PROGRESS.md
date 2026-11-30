@@ -120,28 +120,17 @@
   - Tutte le schermate controllate in de e it a 320×568 e 1280×800: niente che esce dallo schermo,
     nessun testo nell'altra lingua
 
-- **Barre fisse (30.11.2026, branch `style/fixed-bars`, richiesta del titolare):**
-  - Titolo piccolo al centro di una barra fissa in alto (`TopBar`); menu / indietro a sinistra,
-    avatar nella home e "Oggi" nel calendario a destra
-  - Il contenuto scorre e sfuma sotto le barre (`EdgeFade`, libreria `expo-linear-gradient`)
-  - Stile invariato (colori, bottoni, `AskBar`); ricerca clienti sempre in alto; login e onboarding
-    non toccati
-  - Nel dettaglio lavoro la barra dice "Lavoro" e il titolo del lavoro resta grande nel contenuto
-  - Verificato nel browser con dati finti (320, 375, 390 e 1280 px, de e it); build iOS e Android ok
-  - **Non ancora provato:** sul telefono
-
-- **Stile come l'app Claude (30.11.2026, stesso branch, richiesta del titolare):**
-  - Regole scritte in `CLAUDE.md`, sezione "Design"; sostituiscono lo stile Notion e, per barre e
-    ricerca, quanto sopra
-  - Nuovi colori, raggi, ombra e font con le grazie (`src/theme/`), icone a linee sottili
-  - Componenti nuovi: `RoundButton`, `FloatingAction`, `SearchBar`, `ScreenBar`, `Section`,
-    `ListGroup`, `EmptyState`; il contenuto scorre anche sotto l'orologio
-  - **Tappa 1 fatta: Home e Clienti** (ricerca in basso). Colori, font, bottoni e barre valgono già
-    ovunque
-  - **Tappa 2 da fare, dopo l'ok del titolare:** menu laterale, impostazioni, moduli, dettaglio
-    lavoro, calendario, finestra di conferma, pannelli di scelta, login e onboarding
-  - Verificato nel browser con dati finti; build iOS e Android ok, Expo Doctor 20/20.
-    **Non ancora provato:** sul telefono
+- **Nuovo stile come l'app Claude (30.11.2026, richiesta del titolare):**
+  - Regole in `CLAUDE.md`, sezione "Design" (sostituiscono lo stile Notion); colori, raggi, ombra e
+    font con le grazie in `src/theme/`, icone a linee sottili
+  - Barre che galleggiano (`Screen`, `TopBar`): il contenuto scorre e sfuma sotto, anche sotto
+    l'orologio. Bottoni tondi in alto, azione principale a pillola scura in basso
+  - Clienti: ricerca dal bottone con la lente in basso. Moduli e impostazioni a gruppi. Nuovi pannelli
+    di scelta, finestra di conferma e menu laterale (con "Nuovo lavoro")
+  - Il menu si apre scorrendo da tutto lo schermo (solo nell'app sul telefono)
+  - Verificato nel browser con dati finti (da 320 a 1280 px), anche aprendo menu, pannelli, conferma e
+    onboarding; build iOS, Android e web ok, Expo Doctor 20/20
+  - Approvato dal titolare e unito a `main`
 
 ## Definizione di "fatto" della Fase 1 – stato
 
@@ -156,12 +145,12 @@
 | 7 | Una persona nuova avvia il progetto seguendo il `README.md` | provato da cartella vuota; **non** con un progetto Supabase nuovo né da un'altra persona |
 
 ## Branch attuale
-`style/fixed-bars` (nuovo stile, senza commit; da provare sul telefono prima di unirlo a `main`)
+`main`
 
 ## Prossimo passo
-Finire il nuovo stile e chiudere la Fase 1:
-0. Il titolare giudica Home e Clienti sul telefono, poi tappa 2 dello stile.
-1. Prova finale sul telefono (Expo Go): stile, impostazioni, tastiera nei moduli, mappe.
+Chiudere la Fase 1:
+1. Prova finale sul telefono (Expo Go): salvataggi con il nuovo stile (clienti, lavori,
+   impostazioni), tastiera nei moduli e nella ricerca, mappe.
 2. Mettere l'icona di Cleyra in `assets/` al posto di quelle provvisorie di Expo (serve il logo).
 3. Nelle impostazioni completare NPA e località dell'azienda.
 4. Far provare l'app a Mergim e raccogliere cosa non è chiaro, prima di iniziare la Fase 1.5.
