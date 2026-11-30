@@ -4,11 +4,14 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { FloatingAction } from '@/components/FloatingAction';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { MenuButton } from '@/components/MenuButton';
 import { MonthGrid } from '@/components/MonthGrid';
+import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { useCalendar } from '@/features/calendar/useCalendar';
 import { JobList } from '@/features/jobs/JobList';
@@ -22,27 +25,29 @@ export default function CalendarScreen() {
     useCalendar(useCompanyId());
   const dayJobs = jobs?.filter((job) => job.date === date);
 
+  const header = (
+    <TopBar
+      title={t('nav.calendar')}
+      sides="text"
+      left={<MenuButton />}
+      right={
+        <RoundButton label={t('home.today')} disabled={date === today} onPress={() => setDate(today)}>
+          <AppText variant="caption" style={styles.today}>
+            {t('home.today')}
+          </AppText>
+        </RoundButton>
+      }
+    />
+  );
   const footer = (
-    <Button
+    <FloatingAction
       label={t('home.newJob')}
       onPress={() => router.push({ pathname: '/jobs/new', params: { date } })}
     />
   );
 
   return (
-    <Screen footer={footer}>
-      <View style={styles.header}>
-        <MenuButton />
-        <AppText variant="title" style={styles.title}>
-          {t('nav.calendar')}
-        </AppText>
-        <Button
-          label={t('home.today')}
-          variant="text"
-          disabled={date === today}
-          onPress={() => setDate(today)}
-        />
-      </View>
+    <Screen header={header} footer={footer}>
       <MonthGrid
         month={month}
         onMonthChange={showMonth}
@@ -69,8 +74,7 @@ export default function CalendarScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  title: { flex: 1 },
+  today: { fontWeight: '600', paddingHorizontal: spacing.sm },
   day: {
     gap: spacing.sm,
     paddingTop: spacing.md,

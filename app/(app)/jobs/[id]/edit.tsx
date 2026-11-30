@@ -29,7 +29,7 @@ export default function EditJobScreen() {
   const remove = useCallback(() => deleteJob(id), [id]);
 
   return (
-    <JobScreen id={id} title={() => t('jobs.editTitle')}>
+    <JobScreen id={id} title={t('jobs.editTitle')}>
       {(job) => (
         // The key keeps what the user typed when the data reloads in the background.
         <JobForm key={job.id} initial={toDraft(job)} onSave={save}>

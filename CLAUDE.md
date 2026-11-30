@@ -14,8 +14,8 @@
 - **Utenti:** il titolare (utente principale) e i dipendenti (secondari, dalla Fase 1.5).
 - **Principio guida: semplicità.** Un titolare senza competenze tecniche deve capire
   l'app in 5 minuti. Poche funzioni, fatte bene. Nel dubbio, si lascia fuori.
-- **Design:** minimale e pulito, stile Notion. Colori neutri con un solo colore d'accento,
-  testo grande e leggibile, spaziatura generosa e nessun menu complicato.
+- **Design:** minimale e pulito, sul modello dell'app Claude (dal 30.11.2026, sostituisce lo stile
+  Notion). Regole nella sezione "Design".
 
 ### Ruoli e permessi (obiettivo finale)
 
@@ -28,6 +28,30 @@
 | Impostazioni, inviti | Sì | No |
 
 Nella **Fase 1** esiste solo il titolare. La colonna "Dipendente" arriva nella **Fase 1.5**.
+
+## Design (regole dell'interfaccia)
+
+Modello: l'app Claude per iPhone. Si riprendono forme, spazi e comportamento, **non** il suo logo,
+le illustrazioni, i font o l'arancione. Testo grande e leggibile, spazi generosi, nessun menu complicato.
+
+- **Un solo posto:** colori, raggi, ombre, misure e font stanno in `src/theme/`. Nelle schermate
+  niente colori o misure inventate sul momento.
+- **Colori:** sfondo bianco caldo, elementi bianchi sopra, **nero unico accento**; rosso solo per
+  eliminare.
+- **Font:** con le grazie (Source Serif 4) solo per saluto e titoli grandi (`variant="title"`);
+  tutto il resto font di sistema.
+- **Icone:** solo il componente `Icon` (linee sottili).
+- **Barre:** galleggiano sopra il contenuto, che scorre e sfuma sotto, anche sotto l'orologio.
+  Si usano solo `Screen` e `TopBar`.
+- **In alto:** `RoundButton` (menu o indietro) a sinistra, titolo piccolo al centro, al massimo
+  un'azione a destra.
+- **In basso:** l'azione "aggiungi" è una sola per schermata, `FloatingAction` (pillola scura a
+  destra). La ricerca è un bottone tondo a sinistra che apre `SearchBar` sopra la tastiera, con la X.
+- **Liste lunghe:** righe piatte (`ListRow` con icona), senza riquadro.
+- **Gruppi brevi** (un giorno, impostazioni, una scelta): riquadro bianco arrotondato (`ListGroup`)
+  con linee sottili, sotto un'etichetta piccola grigia (`Section`).
+- **Bottoni:** a pillola; principale nero, secondario bianco con bordo.
+- **Stati vuoti:** `EmptyState` (centrato, titolo grande, testo grigio).
 
 ## Stack
 

@@ -1,17 +1,15 @@
-import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
-import { LoadingView } from '@/components/LoadingView';
 import { MenuButton } from '@/components/MenuButton';
 import { Screen } from '@/components/Screen';
-import { TextField } from '@/components/TextField';
+import { TopBar } from '@/components/TopBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { fetchClients } from '@/features/clients/api';
 import { ClientList } from '@/features/clients/ClientList';
+import { ClientsFooter } from '@/features/clients/ClientsFooter';
 import { filterClients } from '@/features/clients/search';
 import { useFocusQuery } from '@/lib/useFocusQuery';
 
@@ -25,19 +23,7 @@ export default function ClientsScreen() {
 
   const header = (
     <>
-      <MenuButton />
-      <AppText variant="title">{t('nav.clients')}</AppText>
-      {data?.length ? (
-        <TextField
-          label={t('clients.search')}
-          hideLabel
-          placeholder={t('clients.searchPlaceholder')}
-          value={query}
-          onChangeText={setQuery}
-          autoCorrect={false}
-          inputMode="search"
-        />
-      ) : null}
+      <TopBar title={t('nav.clients')} left={<MenuButton />} />
       {error ? (
         <>
           <FormError messageKey={error} />
@@ -51,13 +37,9 @@ export default function ClientsScreen() {
     <Screen
       scrollable={false}
       header={header}
-      footer={<Button label={t('clients.new')} onPress={() => router.push('/clients/new')} />}
+      footer={<ClientsFooter searchable={!!data?.length} query={query} onQueryChange={setQuery} />}
     >
-      {!data && loading ? (
-        <LoadingView />
-      ) : (
-        <ClientList total={data?.length ?? null} clients={matches} query={query} />
-      )}
+      <ClientList total={data?.length ?? null} loading={loading} clients={matches} query={query} />
     </Screen>
   );
 }

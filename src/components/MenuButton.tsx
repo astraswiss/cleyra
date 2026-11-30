@@ -1,10 +1,11 @@
 import { useNavigation } from 'expo-router';
 import { DrawerActions } from 'expo-router/react-navigation';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { RoundButton } from '@/components/RoundButton';
 import { useHasSidebar } from '@/lib/useHasSidebar';
-import { colors, radius, spacing } from '@/theme';
+import { colors } from '@/theme';
 
 // Top-left button that opens the side menu. Hidden when the sidebar is always visible.
 export function MenuButton() {
@@ -14,30 +15,17 @@ export function MenuButton() {
   if (hasSidebar) return null;
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t('nav.openMenu')}
-      onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-    >
-      {[0, 1, 2].map((line) => (
-        <View key={line} style={styles.line} />
-      ))}
-    </Pressable>
+    <RoundButton label={t('nav.openMenu')} onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
+      <View style={styles.lines}>
+        <View style={styles.line} />
+        <View style={[styles.line, styles.short]} />
+      </View>
+    </RoundButton>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    width: 44,
-    height: 44,
-    marginLeft: -spacing.sm,
-    alignSelf: 'flex-start',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    borderRadius: radius.md,
-  },
-  pressed: { backgroundColor: colors.surface },
-  line: { width: 22, height: 2, borderRadius: 1, backgroundColor: colors.text },
+  lines: { width: 18, gap: 6 },
+  line: { height: 2, borderRadius: 1, backgroundColor: colors.text },
+  short: { width: 12 },
 });

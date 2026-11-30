@@ -7,12 +7,14 @@ import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { fetchJob, type Job } from '@/features/jobs/api';
 import { useFocusQuery } from '@/lib/useFocusQuery';
 
 type JobScreenProps = {
   id: string;
-  title: (job: Job | null) => string;
+  /** Shown in the top bar. */
+  title: string;
   children: (job: Job) => ReactNode;
 };
 
@@ -26,9 +28,7 @@ export function JobScreen({ id, title, children }: JobScreenProps) {
   const job = data?.job ?? null;
 
   return (
-    <Screen>
-      <BackButton />
-      <AppText variant="title">{title(job)}</AppText>
+    <Screen header={<TopBar title={title} left={<BackButton />} />}>
       {!data && loading ? <LoadingView /> : null}
       {error ? (
         <>

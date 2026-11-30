@@ -46,6 +46,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   active: { backgroundColor: colors.accent, borderColor: colors.accent },
   activeText: { color: colors.onAccent, fontWeight: '600' },

@@ -65,7 +65,7 @@
     "noJobsToday": "Oggi non ci sono lavori.",
     "noJobsTomorrow": "Per domani non c'è ancora niente in programma.",
     "openCalendar": "Apri calendario",
-    "newJob": "+ Nuovo lavoro",
+    "newJob": "Nuovo lavoro",
     "firstClientTitle": "Aggiungi il tuo primo cliente",
     "firstClientText": "Con i tuoi clienti potrai poi pianificare i lavori.",
     "goToClients": "Vai ai clienti"
@@ -140,7 +140,7 @@
     }
   },
   "clients": {
-    "new": "+ Nuovo cliente",
+    "new": "Nuovo cliente",
     "newTitle": "Nuovo cliente",
     "editTitle": "Modifica cliente",
     "search": "Cerca clienti",

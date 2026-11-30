@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components/AppText';
 import { BackButton } from '@/components/BackButton';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { addClient, type ClientValues } from '@/features/clients/api';
 import { ClientForm } from '@/features/clients/ClientForm';
@@ -22,9 +22,7 @@ export default function NewClientScreen() {
   );
 
   return (
-    <Screen>
-      <BackButton fallback="/clients" />
-      <AppText variant="title">{t('clients.newTitle')}</AppText>
+    <Screen header={<TopBar title={t('clients.newTitle')} left={<BackButton fallback="/clients" />} />}>
       <ClientForm initial={emptyDraft} onSave={save} />
     </Screen>
   );

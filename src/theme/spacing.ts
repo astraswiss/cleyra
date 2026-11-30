@@ -7,12 +7,27 @@ export const spacing = {
   xxl: 48,
 } as const;
 
-// Small, Notion-like corners.
+// Soft corners: sm rows, md fields, lg cards and groups, pill buttons.
 export const radius = {
-  sm: 4,
-  md: 6,
+  sm: 10,
+  md: 14,
+  lg: 22,
   pill: 999,
 } as const;
+
+// Height of the round buttons: `bar` at the top, `action` at the bottom.
+export const controlSize = {
+  bar: 44,
+  action: 52,
+} as const;
+
+// Soft shadow of everything that floats above the content.
+export const shadow = {
+  floating: '0px 2px 14px rgba(0, 0, 0, 0.08)',
+} as const;
+
+// Length of the fade between the scrolling content and a fixed bar.
+export const fadeHeight = spacing.lg;
 
 // Keeps screens readable on wide desktop windows.
 export const maxContentWidth = 720;

@@ -1,3 +1,12 @@
 export { colors } from './colors';
-export { maxContentWidth, radius, sidebarBreakpoint, sidebarWidth, spacing } from './spacing';
-export { typography, type TextVariant } from './typography';
+export {
+  controlSize,
+  fadeHeight,
+  maxContentWidth,
+  radius,
+  shadow,
+  sidebarBreakpoint,
+  sidebarWidth,
+  spacing,
+} from './spacing';
+export { serifFont, typography, type TextVariant } from './typography';

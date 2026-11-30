@@ -9,6 +9,7 @@ import { DeleteAction } from '@/components/DeleteAction';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { deleteClient, fetchClient, updateClient, type ClientValues } from '@/features/clients/api';
 import { ClientForm } from '@/features/clients/ClientForm';
 import { toDraft } from '@/features/clients/draft';
@@ -35,9 +36,7 @@ export default function ClientScreen() {
   const client = data?.client;
 
   return (
-    <Screen>
-      <BackButton fallback="/clients" />
-      <AppText variant="title">{t('clients.editTitle')}</AppText>
+    <Screen header={<TopBar title={t('clients.editTitle')} left={<BackButton fallback="/clients" />} />}>
       {!data && loading ? <LoadingView /> : null}
       {!data && error ? (
         <>

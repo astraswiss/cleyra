@@ -19,7 +19,7 @@ export default function DrawerLayout() {
         drawerType: hasSidebar ? 'permanent' : 'front',
         drawerStyle: {
           width: sidebarWidth,
-          backgroundColor: colors.surface,
+          backgroundColor: colors.surfaceMuted,
           borderRightWidth: 1,
           borderRightColor: colors.border,
           borderTopRightRadius: 0,

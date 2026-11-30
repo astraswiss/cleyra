@@ -2,9 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components/AppText';
 import { BackButton } from '@/components/BackButton';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { useCompanyId } from '@/features/auth/AuthProvider';
 import { addJob, type JobValues } from '@/features/jobs/api';
 import { emptyDraft } from '@/features/jobs/draft';
@@ -27,9 +27,7 @@ export default function NewJobScreen() {
   );
 
   return (
-    <Screen>
-      <BackButton />
-      <AppText variant="title">{t('jobs.newTitle')}</AppText>
+    <Screen header={<TopBar title={t('jobs.newTitle')} left={<BackButton />} />}>
       <JobForm initial={initial} onSave={save} />
     </Screen>
   );

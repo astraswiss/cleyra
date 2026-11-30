@@ -1,15 +1,16 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
 
 import { AskBar } from '@/components/AskBar';
 import { AvatarButton } from '@/components/AvatarButton';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { FloatingAction } from '@/components/FloatingAction';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { MenuButton } from '@/components/MenuButton';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { useCompanyId, useSignedIn } from '@/features/auth/AuthProvider';
 import { DayCard } from '@/features/home/DayCard';
 import { Greeting } from '@/features/home/Greeting';
@@ -22,20 +23,21 @@ export default function HomeScreen() {
   const { data, error, loading, reload } = useHomeData(useCompanyId());
 
   const header = (
-    <View style={styles.header}>
-      <View>
-        <MenuButton />
-      </View>
-      <AvatarButton
-        name={profile?.full_name}
-        label={t('nav.settings')}
-        onPress={() => router.navigate('/settings')}
-      />
-    </View>
+    <TopBar
+      title={t('app.name')}
+      left={<MenuButton />}
+      right={
+        <AvatarButton
+          name={profile?.full_name}
+          label={t('nav.settings')}
+          onPress={() => router.navigate('/settings')}
+        />
+      }
+    />
   );
   const footer = (
     <>
-      <Button label={t('home.newJob')} onPress={() => router.push('/jobs/new')} />
+      <FloatingAction label={t('home.newJob')} onPress={() => router.push('/jobs/new')} />
       <AskBar />
     </>
   );
@@ -68,12 +70,9 @@ export default function HomeScreen() {
       <Button
         label={t('home.openCalendar')}
         variant="secondary"
+        inline
         onPress={() => router.navigate('/calendar')}
       />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-});

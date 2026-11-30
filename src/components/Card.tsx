@@ -12,7 +12,7 @@ type CardProps = {
   children?: ReactNode;
 };
 
-// Grey box with a title: empty states, notices and the home "messages".
+// White box with a title: notices on a screen.
 export function Card({ title, text, aside, children }: CardProps) {
   return (
     <View style={styles.card}>
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   card: {
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,

@@ -2,12 +2,12 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormError } from '@/components/FormError';
 import { LoadingView } from '@/components/LoadingView';
 import { MenuButton } from '@/components/MenuButton';
 import { Screen } from '@/components/Screen';
+import { TopBar } from '@/components/TopBar';
 import { signOut } from '@/features/auth/api';
 import { useCompanyId, useSignedIn } from '@/features/auth/AuthProvider';
 import { fetchCompany } from '@/features/company/api';
@@ -27,9 +27,7 @@ export default function SettingsScreen() {
   const logout = useAsyncAction(useCallback(() => signOut(), []));
 
   return (
-    <Screen>
-      <MenuButton />
-      <AppText variant="title">{t('nav.settings')}</AppText>
+    <Screen header={<TopBar title={t('nav.settings')} left={<MenuButton />} />}>
       {error ? (
         <>
           <FormError messageKey={error} />

@@ -65,7 +65,7 @@
     "noJobsToday": "Heute stehen keine Einsätze an.",
     "noJobsTomorrow": "Für morgen ist noch nichts geplant.",
     "openCalendar": "Kalender öffnen",
-    "newJob": "+ Neuer Einsatz",
+    "newJob": "Neuer Einsatz",
     "firstClientTitle": "Fügen Sie Ihren ersten Kunden hinzu",
     "firstClientText": "Mit Ihren Kunden können Sie danach Einsätze planen.",
     "goToClients": "Zu den Kunden"
@@ -140,7 +140,7 @@
     }
   },
   "clients": {
-    "new": "+ Neuer Kunde",
+    "new": "Neuer Kunde",
     "newTitle": "Neuer Kunde",
     "editTitle": "Kunde bearbeiten",
     "search": "Kunden suchen",

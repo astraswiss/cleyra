@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
-    backgroundColor: colors.background,
+    backgroundColor: colors.surface,
     outlineWidth: 0, // web: the accent border already shows focus
   },
   multiline: { height: 120, paddingVertical: spacing.sm, textAlignVertical: 'top' },

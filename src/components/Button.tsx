@@ -8,9 +8,11 @@ type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'text' | 'danger';
   busy?: boolean;
   disabled?: boolean;
+  /** Only as wide as its text, instead of the whole line. */
+  inline?: boolean;
 };
 
-export function Button({ label, onPress, variant = 'primary', busy = false, disabled = false }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', busy = false, disabled = false, inline = false }: ButtonProps) {
   const inactive = disabled || busy;
   const textColor =
     variant === 'primary' ? colors.onAccent : variant === 'danger' ? colors.danger : colors.text;
@@ -25,6 +27,7 @@ export function Button({ label, onPress, variant = 'primary', busy = false, disa
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        inline && styles.inline,
         inactive && styles.inactive,
         pressed && (variant === 'primary' ? styles.pressedPrimary : styles.pressedLight),
       ]}
@@ -44,17 +47,18 @@ const styles = StyleSheet.create({
   base: {
     minHeight: 48,
     paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
   primary: { backgroundColor: colors.accent },
-  secondary: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
+  secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   text: { minHeight: 40, paddingHorizontal: spacing.sm },
-  danger: { backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
+  danger: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  inline: { alignSelf: 'flex-start' },
   inactive: { opacity: 0.4 },
   pressedPrimary: { opacity: 0.85 },
-  pressedLight: { backgroundColor: colors.surface },
+  pressedLight: { backgroundColor: colors.surfaceMuted },
   label: { ...typography.body, fontWeight: '600' },
   textLabel: { textDecorationLine: 'underline' },
 });

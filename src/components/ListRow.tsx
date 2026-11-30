@@ -1,16 +1,19 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Icon, type IconName } from '@/components/Icon';
 import { colors, radius, spacing } from '@/theme';
 
 type ListRowProps = {
   title: string;
   subtitle?: string | null;
+  /** Long lists show an icon on the left; without one the row ends with an arrow. */
+  icon?: IconName;
   onPress: () => void;
 };
 
-// Tappable row of a list: title, optional second line and an arrow.
-export function ListRow({ title, subtitle, onPress }: ListRowProps) {
+// Flat tappable row of a list: title and optional second line.
+export function ListRow({ title, subtitle, icon, onPress }: ListRowProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -18,15 +21,16 @@ export function ListRow({ title, subtitle, onPress }: ListRowProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
+      {icon ? <Icon name={icon} size={20} color={colors.textMuted} /> : null}
       <View style={styles.texts}>
-        <AppText style={styles.title}>{title}</AppText>
+        <AppText numberOfLines={2}>{title}</AppText>
         {subtitle ? (
           <AppText variant="caption" muted numberOfLines={1}>
             {subtitle}
           </AppText>
         ) : null}
       </View>
-      <AppText muted>›</AppText>
+      {icon ? null : <Icon name="chevron-right" size={20} color={colors.textMuted} />}
     </Pressable>
   );
 }
@@ -37,13 +41,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     minHeight: 60,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radius.sm,
   },
-  pressed: { backgroundColor: colors.surface },
+  pressed: { backgroundColor: colors.surfaceMuted },
   texts: { flex: 1 },
-  title: { fontWeight: '600' },
 });

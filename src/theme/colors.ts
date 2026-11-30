@@ -1,13 +1,18 @@
-// Neutral Notion-like palette: warm greys, black accent.
+// Warm off-white screens, white elements on top, black as the only accent.
+// Rules: CLAUDE.md, section "Design".
 export const colors = {
-  background: '#FFFFFF',
-  surface: '#F7F7F5', // cards, sidebar, pressed states
-  surfaceActive: '#EBEBE9', // current item in the side menu
-  border: '#E3E2E0',
-  text: '#37352F',
-  textMuted: '#787774',
-  accent: '#191919',
+  background: '#F9F9F7',
+  // The same colour, see-through: fades under the fixed bars.
+  backgroundVeil: 'rgba(249, 249, 247, 0.97)',
+  backgroundClear: 'rgba(249, 249, 247, 0)',
+  surface: '#FFFFFF', // cards, groups, fields, floating buttons
+  surfaceMuted: '#F1F0EC', // side menu, pressed states, small hints
+  surfaceActive: '#E8E6E1', // current item in the side menu, days with jobs
+  border: '#E7E5DF',
+  text: '#1F1E1C',
+  textMuted: '#75736D',
+  accent: '#262624',
   onAccent: '#FFFFFF',
-  danger: '#D44C47',
-  backdrop: 'rgba(15, 15, 15, 0.4)', // behind dialogs
+  danger: '#C93C37',
+  backdrop: 'rgba(15, 15, 15, 0.3)', // behind dialogs
 } as const;

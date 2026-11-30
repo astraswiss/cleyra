@@ -44,7 +44,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.md,
+    backgroundColor: colors.surface,
   },
-  pressed: { backgroundColor: colors.surface },
+  pressed: { backgroundColor: colors.surfaceMuted },
   value: { flex: 1 },
 });
