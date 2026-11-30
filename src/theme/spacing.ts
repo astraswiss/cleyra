@@ -32,6 +32,9 @@ export const fadeHeight = spacing.lg;
 
 // Keeps screens readable on wide desktop windows.
 export const maxContentWidth = 720;
+// Login, onboarding and messages: a narrower column, centred on desktop.
+export const narrowContentWidth = 440;
+export const narrowContentHeight = 560;
 
 // Side menu: from this window width on (web) it stays open.
 export const sidebarBreakpoint = 900;

@@ -6,14 +6,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { FloatingAction } from '@/components/FloatingAction';
-import { useHasSidebar } from '@/lib/useHasSidebar';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 import { spacing } from '@/theme';
 
 // Content of the side menu: app name, the sections and, on the phone, "new job".
 export function SidebarContent(props: DrawerContentComponentProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const hasSidebar = useHasSidebar();
+  const hasSidebar = useIsDesktop();
 
   return (
     <View style={styles.menu}>

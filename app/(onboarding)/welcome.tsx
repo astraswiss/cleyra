@@ -16,7 +16,7 @@ export default function WelcomeScreen() {
   const logout = useAsyncAction(useCallback(() => signOut(), []));
 
   return (
-    <Screen>
+    <Screen narrow>
       <View style={styles.center}>
         <AppText variant="title" style={styles.text}>{t('onboarding.welcomeTitle')}</AppText>
         <AppText muted style={styles.text}>{t('onboarding.welcomeText')}</AppText>

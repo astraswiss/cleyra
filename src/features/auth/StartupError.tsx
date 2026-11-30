@@ -17,7 +17,7 @@ export function StartupError() {
   const logout = useAsyncAction(useCallback(() => signOut(), []));
 
   return (
-    <Screen>
+    <Screen narrow>
       <AppText variant="heading">{t('errors.loadFailed')}</AppText>
       <AppText muted>{t('errors.network')}</AppText>
       <Button label={t('common.retry')} onPress={retry.run} busy={retry.busy} />

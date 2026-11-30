@@ -10,7 +10,7 @@ export default function NotFoundScreen() {
   const { t } = useTranslation();
 
   return (
-    <Screen>
+    <Screen narrow>
       <AppText variant="title">{t('errors.pageNotFound')}</AppText>
       <Button label={t('errors.goHome')} onPress={() => router.replace('/')} />
     </Screen>

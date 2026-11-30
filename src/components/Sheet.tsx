@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
 import { OutsideGroup } from '@/components/ListGroup';
 import { RoundButton } from '@/components/RoundButton';
 import { TopBar } from '@/components/TopBar';
-import { useHasSidebar } from '@/lib/useHasSidebar';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 import { colors, radius, spacing } from '@/theme';
 
 type SheetProps = {
@@ -22,7 +22,7 @@ type SheetProps = {
 export function Sheet({ visible, title, onClose, children }: SheetProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const centred = useHasSidebar();
+  const centred = useIsDesktop();
   const close = (
     <RoundButton label={t('common.close')} onPress={onClose}>
       <Icon name="x" />

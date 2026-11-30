@@ -3,6 +3,8 @@ export {
   controlSize,
   fadeHeight,
   maxContentWidth,
+  narrowContentHeight,
+  narrowContentWidth,
   radius,
   shadow,
   sidebarBreakpoint,

@@ -5,7 +5,7 @@ import type { LegacyPanGesture } from 'react-native-gesture-handler';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { SidebarContent } from '@/components/SidebarContent';
-import { useHasSidebar } from '@/lib/useHasSidebar';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 import { colors, radius, sidebarWidth, typography } from '@/theme';
 
 const menuIcon = (name: IconName) =>
@@ -24,7 +24,7 @@ function onlyClearSwipes<T>(gesture: T) {
 // Side menu instead of bottom tabs. On desktop web it stays open as a sidebar.
 export default function DrawerLayout() {
   const { t } = useTranslation();
-  const hasSidebar = useHasSidebar();
+  const hasSidebar = useIsDesktop();
   const { width } = useWindowDimensions();
 
   return (

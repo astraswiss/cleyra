@@ -132,28 +132,43 @@
     onboarding; build iOS, Android e web ok, Expo Doctor 20/20
   - Approvato dal titolare e unito a `main`
 
+- **Controllo generale (30.11.2026, richiesta del titolare):**
+  - Tutte le funzioni provate nel browser sul database vero (23 passaggi: accesso, onboarding,
+    clienti, lavori, calendario, impostazioni, lingua, senza rete, telefono e computer) con un account
+    di prova poi cancellato. Test RLS locali e via API passati
+  - Corretti, sul computer: barra di scorrimento clienti in mezzo allo schermo e barre coperte dalla
+    sfumatura; login e onboarding troppo larghi
+  - Corretti anche: toccando l'etichetta di un campo ora si scrive; le icone non vengono più lette
+    dagli screen reader e si caricano prima della prima schermata
+  - `useHasSidebar` rinominato in `useIsDesktop`
+  - `npm audit`: 3 segnalazioni medie negli strumenti di Expo; non si corregge (riporterebbe indietro
+    l'SDK, vedi README)
+
 ## Definizione di "fatto" della Fase 1 – stato
 
 | # | Punto | Stato |
 | --- | --- | --- |
 | 1 | Registrazione e onboarding in meno di 2 minuti, arrivo come `owner` | ok nel browser (test automatico: non misura il tempo di una persona) |
-| 2 | Clienti (crea, modifica, cerca, elimina) e lavori in home e calendario | ok |
+| 2 | Clienti (crea, modifica, cerca, elimina) e lavori in home e calendario | ok, riprovato il 30.11 |
 | 3 | Test RLS con due aziende, anche via API | ok (63 controlli locali, 21 via API) |
 | 4 | Nessuna membership scritta dal client; owner solo con `create_company` | ok |
 | 5 | Nessun testo fisso, de/it con le stesse chiavi, tutta l'interfaccia cambia | ok |
-| 6 | Expo Go e web; schermate usabili su telefono piccolo e desktop | web ok; Expo Go provato dal titolare durante i passi, **le ultime modifiche sono da riprovare** |
+| 6 | Expo Go e web; schermate usabili su telefono piccolo e desktop | ok: web provato (30.11), Expo Go provato dal titolare |
 | 7 | Una persona nuova avvia il progetto seguendo il `README.md` | provato da cartella vuota; **non** con un progetto Supabase nuovo né da un'altra persona |
 
 ## Branch attuale
 `main`
 
 ## Prossimo passo
-Chiudere la Fase 1:
-1. Prova finale sul telefono (Expo Go): salvataggi con il nuovo stile (clienti, lavori,
-   impostazioni), tastiera nei moduli e nella ricerca, mappe.
-2. Mettere l'icona di Cleyra in `assets/` al posto di quelle provvisorie di Expo (serve il logo).
-3. Nelle impostazioni completare NPA e località dell'azienda.
-4. Far provare l'app a Mergim e raccogliere cosa non è chiaro, prima di iniziare la Fase 1.5.
+La Fase 1 è conclusa. Prima di iniziare la fase successiva:
+1. Decidere l'ordine: Fase 1.5 (dipendenti) come da roadmap, oppure prima preventivi, fatture ed
+   email (sono le funzioni con cui Mergim potrà provare l'app).
+2. Pianificare la fase scelta con Opus (punto critico).
+
+Rimandato:
+- Mergim prova l'app quando ci saranno email e fatture (scelta del titolare, 30.11.2026): ora non
+  avrebbe abbastanza da provare
+- Alla fine: icona di Cleyra in `assets/` al posto di quelle provvisorie di Expo (serve il logo)
 
 ## Da ricordare nei prossimi passi
 - Conferma email: ora è **disattivata** nel progetto Supabase. Se la si attiva, la registrazione mostra
@@ -162,6 +177,8 @@ Chiudere la Fase 1:
 - I test end-to-end nel browser usati durante lo sviluppo non sono nel progetto.
 
 ## Idee per dopo
+- Sul computer il menu laterale sparisce aprendo un cliente o un lavoro: tenerlo sempre visibile
+- Salvare nel progetto i test automatici nel browser (ora si riscrivono ogni volta)
 - Trascinare verso il basso per aggiornare (home, calendario, clienti), solo nell'app sul telefono
 - **Ragione sociale** dell'azienda (es. "Mirdita Reinigung GmbH") oltre al nome normale ("Mirdita"):
   serve per fatture e preventivi (Fase 2–3). Idea: colonna `legal_name` facoltativa in `companies`,

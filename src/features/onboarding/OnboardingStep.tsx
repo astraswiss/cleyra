@@ -37,7 +37,7 @@ export function OnboardingStep({ step, title, subtitle, children, nextLabel, onN
   );
 
   return (
-    <Screen header={router.canGoBack() ? <TopBar left={back} /> : undefined}>
+    <Screen narrow header={router.canGoBack() ? <TopBar left={back} /> : undefined}>
       <StepProgress current={step} total={onboardingSteps} />
       <View style={styles.question}>
         <AppText variant="title">{title}</AppText>

@@ -58,6 +58,8 @@ le illustrazioni, i font o l'arancione. Testo grande e leggibile, spazi generosi
   verso destra da qualsiasi punto delle schermate principali.
 - **Bottoni:** a pillola; principale nero, secondario bianco con bordo.
 - **Stati vuoti:** `EmptyState` (centrato, titolo grande, testo grigio).
+- **Computer:** contenuto in una colonna centrata (720), barra di scorrimento sul bordo della
+  finestra. Login, onboarding e messaggi: colonna stretta e centrata (`Screen narrow`).
 
 ## Stack
 

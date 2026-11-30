@@ -18,7 +18,7 @@ export default function DoneScreen() {
   const goHome = useAsyncAction(refresh);
 
   return (
-    <Screen>
+    <Screen narrow>
       <View style={styles.center}>
         <AppText variant="title" style={styles.text}>{t('onboarding.doneTitle')}</AppText>
         <AppText muted style={styles.text}>{t('onboarding.doneText', { company: draft.companyName.trim() })}</AppText>

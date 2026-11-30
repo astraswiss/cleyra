@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { RoundButton } from '@/components/RoundButton';
-import { useHasSidebar } from '@/lib/useHasSidebar';
+import { useIsDesktop } from '@/lib/useIsDesktop';
 import { colors } from '@/theme';
 
 // Top-left button that opens the side menu. Hidden when the sidebar is always visible.
 export function MenuButton() {
   const { t } = useTranslation();
   const navigation = useNavigation();
-  const hasSidebar = useHasSidebar();
+  const hasSidebar = useIsDesktop();
   if (hasSidebar) return null;
 
   return (

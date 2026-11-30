@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Pressable, StyleSheet, TextInput, type TextInputProps } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { useInGroup } from '@/components/ListGroup';
@@ -14,13 +14,22 @@ type TextFieldProps = Omit<TextInputProps, 'style'> & {
 export function TextField({ label, hint, onFocus, onBlur, ...inputProps }: TextFieldProps) {
   const [focused, setFocused] = useState(false);
   const grouped = useInGroup();
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
 
   return (
-    <View style={[styles.field, grouped && styles.row, grouped && focused && styles.rowFocused]}>
+    // In a group the whole row, label included, starts typing.
+    <Pressable
+      accessible={false}
+      tabIndex={-1}
+      disabled={!grouped}
+      onPress={() => input.current?.focus()}
+      style={[styles.field, grouped && styles.row, grouped && focused && styles.rowFocused]}
+    >
       <AppText variant="caption" muted={grouped && !focused} style={!grouped && styles.label}>
         {label}
       </AppText>
       <TextInput
+        ref={input}
         accessibilityLabel={label}
         placeholderTextColor={colors.textMuted}
         {...inputProps}
@@ -44,12 +53,12 @@ export function TextField({ label, hint, onFocus, onBlur, ...inputProps }: TextF
           {hint}
         </AppText>
       ) : null}
-    </View>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { gap: spacing.xs },
+  field: { gap: spacing.xs, cursor: 'auto' },
   row: { gap: 0, paddingHorizontal: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xs },
   rowFocused: { backgroundColor: colors.surfaceMuted },
   label: { fontWeight: '600' },

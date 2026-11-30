@@ -6,7 +6,7 @@ import { AppText } from '@/components/AppText';
 import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { LoadingView } from '@/components/LoadingView';
-import { useBarsPadding } from '@/components/Screen';
+import { useListContentStyle } from '@/components/Screen';
 import type { Client } from '@/features/clients/api';
 import { contactLine } from '@/features/clients/draft';
 import { formatAddress } from '@/lib/address';
@@ -22,7 +22,7 @@ type ClientListProps = {
 
 export function ClientList({ total, loading, clients, query }: ClientListProps) {
   const { t } = useTranslation();
-  const barsPadding = useBarsPadding();
+  const contentStyle = useListContentStyle();
 
   const empty = () => {
     if (total === 0) return <EmptyState title={t('clients.emptyTitle')} text={t('clients.emptyText')} />;
@@ -34,7 +34,7 @@ export function ClientList({ total, loading, clients, query }: ClientListProps) 
     <FlatList
       data={clients}
       keyExtractor={(client) => client.id}
-      contentContainerStyle={[styles.content, barsPadding]}
+      contentContainerStyle={[contentStyle, styles.content]}
       keyboardShouldPersistTaps="handled"
       renderItem={({ item }) => (
         <ListRow

@@ -10,7 +10,7 @@ export function CrashScreen({ retry }: ErrorBoundaryProps) {
   const { t } = useTranslation();
 
   return (
-    <Screen>
+    <Screen narrow>
       <AppText variant="title">{t('errors.crashTitle')}</AppText>
       <AppText muted>{t('errors.generic')}</AppText>
       <Button label={t('common.retry')} onPress={() => void retry()} />

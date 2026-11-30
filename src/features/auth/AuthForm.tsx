@@ -31,7 +31,7 @@ export function AuthForm({ mode, title, submitLabel, onSubmit, notice, switchTex
   const submit = useAsyncAction(useCallback(() => onSubmit(email, password), [onSubmit, email, password]));
 
   return (
-    <Screen>
+    <Screen narrow>
       <View style={styles.header}>
         <AppText variant="caption" muted style={styles.brand}>
           {t('app.name')}
